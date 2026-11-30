@@ -15,6 +15,17 @@ type NewsItem = {
 // Newest first. The first item is the large lead; the rest (up to 4) list on the right.
 const NEWS: NewsItem[] = [
   {
+    href: 'https://prtimes.jp/main/html/rd/p/000000008.000188987.html',
+    image: '/news/agentpay402-jpyc.jpg',
+    tag: { ja: 'プレスリリース', en: 'Press release', zh: '新闻稿' },
+    title: {
+      ja: 'x402株式会社、ClaudeやMuseの会話からx402に対応したデータを購入できる「AgentPay402 MCP」α版においてJPYC on Polygonによる決済機能の提供を開始',
+      en: 'x402 Inc. adds JPYC payments on Polygon to AgentPay402 MCP (Alpha), letting Claude and Muse users buy x402 data with a yen stablecoin',
+      zh: 'x402 Inc. 在 “AgentPay402 MCP” Alpha 版中开始提供 JPYC on Polygon 支付功能，可在 Claude 或 Muse 的对话中购买支持 x402 的数据',
+    },
+    date: '2026-11-30',
+  },
+  {
     href: 'https://prtimes.jp/main/html/rd/p/000000007.000188987.html',
     image: '/news/agentpay402.jpg',
     tag: { ja: 'プレスリリース', en: 'Press release', zh: '新闻稿' },

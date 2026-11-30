@@ -361,6 +361,7 @@ const LOGO = {
   'Claude Code': '/logos/claude-mark.svg',
   Claude: '/logos/claude-mark.svg',
   'Claude.ai': '/logos/claude-mark.svg',
+  Muse: '/logos/muse.webp',
   Phantom: '/logos/stack/phantom.svg',
   Rabby: '/logos/stack/rabby.png',
   Railway: '/logos/stack/railway.png',
@@ -386,7 +387,7 @@ type Tech = keyof typeof LOGO
 // What each product runs on / pays with, as stated in our product pages and notes
 const TECH: Record<string, Tech[]> = {
   probe: ['Base', 'Solana', 'USDC'],
-  mcp: ['Claude.ai', 'Phantom', 'Rabby', 'Base', 'Solana', 'USDC'],
+  mcp: ['Claude.ai', 'Muse', 'Phantom', 'Rabby', 'Base', 'Solana', 'Polygon', 'USDC', 'JPYC'],
   security: ['Claude Code'],
   aa: ['Railway', 'Circle Wallets', 'Base', 'Solana', 'USDC', 'World ID', 'Arc'],
   osd: ['Claude', 'Base', 'Solana', 'USDC'],
@@ -448,7 +449,7 @@ const MAIN: Main[] = [
     key: 'mcp',
     name: 'AgentPay402 MCP',
     image: '/products/agentpay.webp',
-    line: { ja: '払う前に売り手を確かめ、払った後に届いたかを確かめる', en: 'Checks the seller before paying, and the delivery after', zh: '付款前核查卖方，付款后确认交付' },
+    line: { ja: 'Claude や Muse の会話から、x402 の有料 API を1回ごとに買う', en: 'Buys x402 paid APIs one request at a time from a Claude or Muse conversation', zh: '在 Claude 或 Muse 的对话中按次购买 x402 付费 API' },
     status: { ja: 'アルファ', en: 'Alpha', zh: 'Alpha' },
     href: 'https://agentpay.x402jp.com/',
     cta: SITE,
