@@ -20,9 +20,9 @@ const NEWS: NewsItem[] = [
     image: '/news/yahoo-agentpay402.jpg',
     tag: { ja: 'メディア掲載', en: 'Media', zh: '媒体报道' },
     title: {
-      ja: 'AIエージェントとの会話からJPYCでデータ購入、x402株式会社が決済に対応',
-      en: 'Buying data with JPYC from a conversation with an AI agent: x402 Inc. adds the payment',
-      zh: '在与 AI 智能体的对话中用 JPYC 购买数据，x402 Inc. 支持该支付',
+      ja: '「AgentPay402 MCP」α版の取り組みをYahooニュースに掲載いただきました',
+      en: 'Our work on the AgentPay402 MCP alpha was featured on Yahoo! News',
+      zh: '“AgentPay402 MCP” Alpha 版的工作获 Yahoo 新闻刊载',
     },
     date: '2026-12-01',
     source: 'CoinPost / Yahoo!ファイナンス',
