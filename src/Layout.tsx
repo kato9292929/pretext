@@ -35,7 +35,9 @@ export function Layout({
       <NumberRain />
 
       {/* Fixed fullscreen background video, recolored into a multicolor aurora ribbon (dark theme) */}
-      <div className="bg-media fixed inset-0 z-0 pointer-events-none" style={{ isolation: 'isolate' }}>
+      {/* Black base: until the video paints, the colour overlay blends onto black
+          instead of showing as a bare rainbow gradient */}
+      <div className="bg-media fixed inset-0 z-0 pointer-events-none" style={{ isolation: 'isolate', background: '#000' }}>
         <video
           autoPlay
           loop
