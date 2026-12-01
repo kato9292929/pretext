@@ -10,10 +10,23 @@ type NewsItem = {
   title: Localized
   date?: string // e.g. '2026-09-01'
   summary?: Localized // shown only on the lead (first) item
+  source?: string // link label on the lead item (default: PR TIMES)
 }
 
 // Newest first. The first item is the large lead; the rest (up to 4) list on the right.
 const NEWS: NewsItem[] = [
+  {
+    href: 'https://finance.yahoo.co.jp/news/detail/bd3466c812e226b16a53be609e6686e816e5fa4e',
+    image: '/news/yahoo-agentpay402.jpg',
+    tag: { ja: 'メディア掲載', en: 'Media', zh: '媒体报道' },
+    title: {
+      ja: 'AIエージェントとの会話からJPYCでデータ購入、x402株式会社が決済に対応',
+      en: 'Buying data with JPYC from a conversation with an AI agent: x402 Inc. adds the payment',
+      zh: '在与 AI 智能体的对话中用 JPYC 购买数据，x402 Inc. 支持该支付',
+    },
+    date: '2026-12-01',
+    source: 'CoinPost / Yahoo!ファイナンス',
+  },
   {
     href: 'https://prtimes.jp/main/html/rd/p/000000008.000188987.html',
     image: '/news/agentpay402-jpyc.jpg',
@@ -200,7 +213,7 @@ export function News() {
             <p className="mt-4 text-sm text-fg/60 leading-[1.8]">{lead.summary[lang]}</p>
           )}
           <span className="mt-4 inline-flex items-center gap-1 text-xs text-fg/50 group-hover:text-gold transition-colors">
-            PR TIMES
+            {lead.source ?? 'PR TIMES'}
             <ArrowUpRight className="w-3 h-3" />
           </span>
         </motion.a>
