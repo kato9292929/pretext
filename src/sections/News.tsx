@@ -13,8 +13,19 @@ type NewsItem = {
   source?: string // link label on the lead item (default: PR TIMES)
 }
 
-// Newest first. The first item is the large lead; the rest (up to 4) list on the right.
+// Newest first. The first item is the large lead; the rest list on the right.
 const NEWS: NewsItem[] = [
+  {
+    href: 'https://prtimes.jp/main/html/rd/p/000000010.000188987.html',
+    image: '/news/edinet402.jpg',
+    tag: { ja: 'プレスリリース', en: 'Press release', zh: '新闻稿' },
+    title: {
+      ja: 'x402株式会社、EDINETの開示書類をもとにしたx402対応の日本株データを1銘柄ごとにUSDC及びJPYCで購入できる「EDINET402」α版の提供を開始',
+      en: 'x402 Inc. launches the alpha of EDINET402, an x402-enabled data API for buying EDINET disclosure data on Japanese stocks one ticker at a time in USDC or JPYC',
+      zh: 'x402 Inc. 开始提供 “EDINET402” Alpha 版，可基于 EDINET 披露文件，以 USDC 或 JPYC 按单只股票购买支持 x402 的日本股票数据',
+    },
+    date: '2026-12-09',
+  },
   {
     href: 'https://finance.yahoo.co.jp/news/detail/bd3466c812e226b16a53be609e6686e816e5fa4e',
     image: '/news/yahoo-agentpay402.jpg',
@@ -95,58 +106,7 @@ const NEWS: NewsItem[] = [
   },
 ]
 
-// Text-only articles, listed in the right column under the image articles. Newest first.
-type TextItem = { href: string; tag: string; title: Localized }
-
-const TEXT_ITEMS: TextItem[] = [
-  {
-    href: 'https://note.com/x402inc/n/n724349b09132',
-    tag: 'Stripe / Card',
-    title: {
-      ja: 'Stripe Crypto × Link単回利用カード：クリプトカードを通じたエージェント決済におけるステーブルコインの利活用',
-      en: 'Stripe Crypto × Link single-use cards: using stablecoins for agent payments through crypto cards',
-      zh: 'Stripe Crypto × Link 一次性卡：通过加密卡在智能体支付中运用稳定币',
-    },
-  },
-  {
-    href: 'https://note.com/x402inc/n/n7599f46ae293',
-    tag: 'Market',
-    title: {
-      ja: 'AIエージェントは「使う」から「何を買わせるか」へ——2026年の経営論点から見える次の調達市場',
-      en: 'AI agents shift from “using them” to “what to let them buy” — the next procurement market seen through 2026 management issues',
-      zh: 'AI 智能体从“使用”转向“让它买什么”——从 2026 年的经营议题看下一个采购市场',
-    },
-  },
-  {
-    href: 'https://note.com/x402inc/n/nef92962033bc',
-    tag: 'Class 3 / 4',
-    title: {
-      ja: 'カードはエージェントを自律化しない——委任を安全に設計するClass 3と、x402が入るClass 4の境界',
-      en: 'Cards don’t make agents autonomous — the boundary between Class 3 (safe delegation) and Class 4 (where x402 enters)',
-      zh: '银行卡无法让智能体实现自主——安全设计委托的 Class 3 与 x402 进入的 Class 4 之间的边界',
-    },
-  },
-  {
-    href: 'https://note.com/x402inc/n/nfe72adaf9b89',
-    tag: 'x402 Data',
-    title: {
-      ja: 'x402の出来高52.7Mの分解：スクリーニング後の商取引25.62Mとエージェント由来0.6〜7.5%（TRM Labs, 2026-09）',
-      en: 'Breaking down x402’s 52.7M volume: 25.62M in commerce after screening, 0.6–7.5% agent-originated (TRM Labs, 2026-09)',
-      zh: '拆解 x402 的 52.7M 交易量：筛选后的商业交易 25.62M，源自智能体的占 0.6〜7.5%（TRM Labs, 2026-09）',
-    },
-  },
-  {
-    href: 'https://note.com/x402inc/n/n3fb3ec112b4d',
-    tag: 'OSD / Japan',
-    title: {
-      ja: '日本株 Weekly Selection：Q2決算に集中する半導体サプライチェーン10銘柄のdated catalyst',
-      en: 'Japan stocks Weekly Selection: dated catalysts for 10 semiconductor supply-chain names reporting Q2',
-      zh: '日本股票 Weekly Selection：集中发布 Q2 财报的 10 只半导体供应链股票的 dated catalyst',
-    },
-  },
-]
-
-const MAX_ITEMS = 5
+const MAX_ITEMS = 12
 const ease = [0.22, 1, 0.36, 1] as const
 
 function Tag({ label }: { label: string }) {
@@ -246,25 +206,6 @@ export function News() {
                 {n.date && <p className="mt-1 pl-3 text-[11px] text-fg/45">{formatDate(n.date, lang)}</p>}
               </div>
             </motion.a>
-          ))}
-          {TEXT_ITEMS.map((n) => (
-            <a
-              key={n.href}
-              href={n.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-start gap-2 py-1.5 first:pt-0"
-            >
-              <span className="flex-1">
-                <span className="text-[10px] font-mono text-gold">
-                  {n.tag}
-                </span>
-                <span title={n.title[lang]} className="mt-0.5 text-xs text-fg/80 leading-[1.6] line-clamp-1 group-hover:text-gold transition-colors">
-                  {n.title[lang]}
-                </span>
-              </span>
-              <ArrowUpRight className="mt-0.5 w-3 h-3 shrink-0 text-fg/35 group-hover:text-gold transition-colors" />
-            </a>
           ))}
         </div>
       </div>
