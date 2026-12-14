@@ -16,6 +16,17 @@ type NewsItem = {
 // Newest first. The first item is the large lead; the rest list on the right.
 const NEWS: NewsItem[] = [
   {
+    href: 'https://prtimes.jp/main/html/rd/p/000000011.000188987.html',
+    image: '/news/lightning.jpg',
+    tag: { ja: 'プレスリリース', en: 'Press release', zh: '新闻稿' },
+    title: {
+      ja: 'x402株式会社、ClaudeやMuseの会話からデータを購入できる「AgentPay402 MCP」α版にてBitcoin Lightning Networkによる決済機能の提供を開始',
+      en: 'x402 Inc. launches Bitcoin Lightning Network payments in the alpha of AgentPay402 MCP, for buying data from Claude and Muse conversations',
+      zh: 'x402 Inc. 在可于 Claude 或 Muse 对话中购买数据的 “AgentPay402 MCP” Alpha 版中开始提供 Bitcoin Lightning Network 支付功能',
+    },
+    date: '2026-12-14',
+  },
+  {
     href: 'https://prtimes.jp/main/html/rd/p/000000010.000188987.html',
     image: '/news/edinet402.jpg',
     tag: { ja: 'プレスリリース', en: 'Press release', zh: '新闻稿' },
@@ -106,7 +117,8 @@ const NEWS: NewsItem[] = [
   },
 ]
 
-const MAX_ITEMS = 12
+const MAX_ITEMS = 30
+const IMAGE_ITEMS = 5 // lead + 4 with thumbnails; the rest are text only
 const ease = [0.22, 1, 0.36, 1] as const
 
 function Tag({ label }: { label: string }) {
@@ -130,7 +142,9 @@ function formatDate(date: string, lang: Lang) {
 
 export function News() {
   const { lang } = useLang()
-  const [lead, ...rest] = NEWS.slice(0, MAX_ITEMS)
+  const [lead, ...others] = NEWS.slice(0, MAX_ITEMS)
+  const rest = others.slice(0, IMAGE_ITEMS - 1)
+  const textOnly = others.slice(IMAGE_ITEMS - 1)
   if (!lead) return null
   return (
     <section id="updates" className="relative z-10 max-w-6xl mx-auto px-6 py-14 md:py-20">
@@ -206,6 +220,23 @@ export function News() {
                 {n.date && <p className="mt-1 pl-3 text-[11px] text-fg/45">{formatDate(n.date, lang)}</p>}
               </div>
             </motion.a>
+          ))}
+          {textOnly.map((n) => (
+            <a
+              key={n.href}
+              href={n.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-start gap-2 py-2.5"
+            >
+              <span className="flex-1">
+                {n.date && <span className="block text-[11px] text-fg/45">{formatDate(n.date, lang)}</span>}
+                <span title={n.title[lang]} className="mt-0.5 block text-[13px] text-fg/80 leading-[1.6] line-clamp-1 group-hover:text-gold transition-colors">
+                  {n.title[lang]}
+                </span>
+              </span>
+              <ArrowUpRight className="mt-1 w-3 h-3 shrink-0 text-fg/35 group-hover:text-gold transition-colors" />
+            </a>
           ))}
         </div>
       </div>
