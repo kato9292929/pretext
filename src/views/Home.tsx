@@ -7,6 +7,7 @@ import { EndpointTeaser } from '../sections/EndpointTeaser'
 import { MarketIssues } from '../sections/MarketIssues'
 import { Services } from '../sections/Services'
 import { Team } from '../sections/Team'
+import { WeeklyNumbers } from '../sections/WeeklyNumbers'
 
 export function Home() {
   return (
@@ -17,6 +18,7 @@ export function Home() {
         <AgentShowcase showPayMcp />
       </section>
       <Featured />
+      <WeeklyNumbers />
       <section className="relative z-10 overflow-hidden pb-16 md:pb-24">
         <MarketIssues />
         <EndpointTeaser />
