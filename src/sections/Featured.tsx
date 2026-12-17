@@ -512,8 +512,6 @@ const POC_PRODUCTS: { key: Key; group: Localized }[] = [
 
 export function Featured() {
   const { lang } = useLang()
-  const t = COPY[lang]
-  const byKey = Object.fromEntries(PRODUCTS.map((p) => [p.key, p])) as Record<Key, Product>
   return (
     <section id="products" className="relative z-30 max-w-6xl mx-auto px-6 py-14 md:py-20">
       <motion.div
@@ -533,17 +531,25 @@ export function Featured() {
         ))}
       </div>
 
-      {/* PoC: continuing proofs of concept, kept separate from the products */}
-      <div id="poc" className="mt-16 pt-10 border-t border-fg/10">
-        <div className="flex items-center gap-3">
-          <h3 className="text-xl md:text-2xl font-semibold tracking-tight text-fg">PoC</h3>
-          <span
-            className="text-xs px-2.5 py-1 rounded-full border"
-            style={{ color: 'rgb(var(--gold))', borderColor: 'rgb(var(--gold) / 0.45)', backgroundColor: 'rgb(var(--gold) / 0.08)' }}
-          >
-            {t.pocs}
-          </span>
-        </div>
+    </section>
+  )
+}
+
+/* PoC: continuing proofs of concept, placed at the end of the home page */
+export function PoC() {
+  const { lang } = useLang()
+  const t = COPY[lang]
+  const byKey = Object.fromEntries(PRODUCTS.map((p) => [p.key, p])) as Record<Key, Product>
+  return (
+    <section id="poc" className="relative z-30 max-w-6xl mx-auto px-6 py-14 md:py-20">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <SectionEyebrow label="PoC" heading />
+      </motion.div>
 
         <DiagramProvider className="mt-8">
           {/* PoC products: cards, three on top and two below */}
@@ -608,8 +614,6 @@ export function Featured() {
 
           <p className="mt-6 text-center text-[11px] text-fg/40 lg:text-left">{t.hint}</p>
         </DiagramProvider>
-      </div>
-
     </section>
   )
 }
