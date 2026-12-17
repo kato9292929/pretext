@@ -451,3 +451,15 @@ body {
     animation: none;
   }
 }
+
+/* ── Subtle cyber touch: scanlines on headings (colours unchanged) ── */
+.scan {
+  -webkit-mask-image: repeating-linear-gradient(#000 0 2px, rgba(0, 0, 0, 0.7) 2px 3px);
+  mask-image: repeating-linear-gradient(#000 0 2px, rgba(0, 0, 0, 0.7) 2px 3px);
+}
+.scan-glow {
+  filter: drop-shadow(0 0 10px rgba(110, 230, 255, 0.28)) drop-shadow(0 0 26px rgba(170, 120, 255, 0.18));
+}
+:root[data-theme='light'] .scan-glow {
+  filter: none;
+}

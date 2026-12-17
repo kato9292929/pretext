@@ -11,7 +11,7 @@ export function Hero() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-        className="text-4xl md:text-7xl font-semibold tracking-tight leading-[0.9]"
+        className="scan scan-glow text-4xl md:text-7xl font-semibold tracking-tight leading-[0.9]"
       >
         <span className="block text-fg">The agentic economy</span>
         <span className="block animate-shiny" style={gradientStyle}>
