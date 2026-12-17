@@ -54,8 +54,9 @@ const BUY: { code: string; label: Localized; n: number; tone: string }[] = [
 ]
 const BUY_TOTAL = 80
 
-const COPY: Record<Lang, { tag: string; asOf: string; buyDate: string; buyBig: string; buyScope: string; paid: string; paidValue: string }> = {
+const COPY: Record<Lang, { lead: string; tag: string; asOf: string; buyDate: string; buyBig: string; buyScope: string; paid: string; paidValue: string }> = {
   ja: {
+    lead: 'x402 市場の多くの API は、まだ正しく決済できる状態にありません。私たちは毎週 seller を KYA し、信頼性の高い x402 市場づくりを支援します。',
     tag: '今週の数字',
     asOf: '実行日はいずれも UTC',
     buyDate: '購入による測定・2026年12月14日',
@@ -65,6 +66,7 @@ const COPY: Record<Lang, { tag: string; asOf: string; buyDate: string; buyBig: s
     paidValue: '約 0.49 USDC',
   },
   en: {
+    lead: 'Many APIs in the x402 market still can’t be paid for correctly. Every week we run KYA on sellers to help build a trustworthy x402 market.',
     tag: 'This week',
     asOf: 'All run dates are UTC',
     buyDate: 'Purchase check · Dec 14, 2026',
@@ -74,6 +76,7 @@ const COPY: Record<Lang, { tag: string; asOf: string; buyDate: string; buyBig: s
     paidValue: '≈ 0.49 USDC',
   },
   zh: {
+    lead: 'x402 市场中的许多 API 仍无法被正确支付。我们每周对 seller 进行 KYA，助力构建高可信度的 x402 市场。',
     tag: '本周数据',
     asOf: '运行日期均为 UTC',
     buyDate: '购买测量・2026年12月14日',
@@ -102,6 +105,7 @@ export function WeeklyNumbers() {
     <div id="security" className="relative max-w-6xl mx-auto px-6 pt-14 md:pt-20">
       <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease }}>
         <SectionEyebrow label="Security for Agent Payments" heading />
+        <p className="mt-4 max-w-3xl text-sm md:text-base text-fg/70 leading-[1.8]">{t.lead}</p>
         <p className="mt-3 text-xs text-fg/45">{t.tag}・{t.asOf}</p>
       </motion.div>
 
