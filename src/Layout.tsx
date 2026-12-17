@@ -35,7 +35,9 @@ export function Layout({
       <NumberRain />
 
       {/* Fixed fullscreen background video, recolored into a multicolor aurora ribbon (dark theme) */}
-      <div className="bg-media fixed inset-0 z-0 pointer-events-none" style={{ isolation: 'isolate' }}>
+      {/* Black base: until the video paints, the colour overlay blends onto black
+          instead of showing as a bare rainbow gradient */}
+      <div className="bg-media fixed inset-0 z-0 pointer-events-none" style={{ isolation: 'isolate', background: '#000' }}>
         <video
           autoPlay
           loop
@@ -49,12 +51,13 @@ export function Layout({
           }}
           src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260508_064122_c4750c0e-7476-4b44-94a2-a85a65c63bf2.mp4"
         />
-        {/* Soft, translucent pastel iridescence painted onto the ribbon */}
+        {/* Palette from the Update visuals painted onto the ribbon */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(100deg, #E7A6C8 0%, #F3C08A 20%, #F7E39C 38%, #B9E6B0 56%, #A9DCEC 74%, #B7B4EC 100%)',
+              // periwinkle → violet → magenta → cyan → mint → yellow → peach
+              'linear-gradient(100deg, #7E8BF0 0%, #9B7BF2 17%, #F57CE6 33%, #5EE3EC 54%, #7EF0A8 68%, #F2D57A 84%, #F5A98E 100%)',
             mixBlendMode: 'color',
             opacity: 0.85,
           }}

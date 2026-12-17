@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+JP:wght@400;500;700;800;900&family=Outfit:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+JP:wght@400;500;700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Outfit:wght@400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -9,13 +9,13 @@
 :root[data-theme='dark'] {
   --fg: 255 255 255;
   --bg: 12 12 12; /* #0c0c0c */
-  --gold: 232 195 56; /* #E8C338 */
+  --gold: 255 255 255; /* accents follow the text colour */
 }
 
 :root[data-theme='light'] {
   --fg: 26 22 15; /* warm near-black */
   --bg: 245 242 236; /* warm off-white */
-  --gold: 154 123 18; /* #9A7B12 */
+  --gold: 26 22 15; /* accents follow the text colour */
 }
 
 html,
@@ -24,6 +24,11 @@ body {
   -webkit-font-smoothing: antialiased;
   background-color: rgb(var(--bg));
   color: rgb(var(--fg));
+}
+
+/* Chinese: Simplified Chinese glyphs */
+:root:lang(zh) body {
+  font-family: 'Inter', 'Noto Sans SC', system-ui, sans-serif;
 }
 
 ::selection {
@@ -429,4 +434,20 @@ body {
 }
 :root[data-theme='light'] .logo-on-dark {
   display: none;
+}
+
+/* About: request-log lines appear one by one */
+@keyframes log-line {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+.log-line {
+  opacity: 0;
+  animation: log-line 0.4s ease-out forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .log-line {
+    opacity: 1;
+    animation: none;
+  }
 }

@@ -12,9 +12,11 @@ const COPY = {
     corp: '7010401194879',
     memberLabel: '加盟団体',
     members: [
+      // In joining order; dates are the PR TIMES announcements.
+      '一般社団法人日本暗号資産ビジネス協会（JCBA）準会員（2026年9月4日）',
       '一般社団法人日本ブロックチェーン協会（JBA）シルバー会員（2026年9月25日）',
-      '一般社団法人日本暗号資産ビジネス協会（JCBA）賛助会員',
-      '一般社団法人Fintech協会 ベンチャー会員（2026年10月1日公表）',
+      '一般社団法人Fintech協会 ベンチャー会員（2026年10月14日）',
+      '一般社団法人ブロックチェーン推進協会（BCCC）（2026年10月30日）',
     ],
     siteLabel: 'Pages',
     contact: 'Contact',
@@ -30,20 +32,40 @@ const COPY = {
     corp: '7010401194879',
     memberLabel: 'Memberships',
     members: [
+      'Japan Cryptoasset Business Association (JCBA), associate member (Sep 4, 2026)',
       'Japan Blockchain Association (JBA), silver member (Sep 25, 2026)',
-      'Japan Cryptoasset Business Association (JCBA), supporting member',
-      'Fintech Association of Japan, venture member (announced Oct 1, 2026)',
+      'Fintech Association of Japan, venture member (Oct 14, 2026)',
+      'Blockchain Collaborative Consortium (BCCC) (Oct 30, 2026)',
     ],
     siteLabel: 'Pages',
     contact: 'Contact',
     rights: '© 2026 x402 Inc.',
   },
+  zh: {
+    company: 'x402株式会社',
+    addressLabel: '地址',
+    address: '日本东京都港区浜松町2丁目2番15号 浜松町Dia大厦2F',
+    ceoLabel: '代表董事',
+    ceo: '加藤雅人',
+    corpLabel: '法人编号',
+    corp: '7010401194879',
+    memberLabel: '加盟团体',
+    members: [
+      '日本加密资产商业协会（JCBA）准会员（2026年9月4日）',
+      '日本区块链协会（JBA）白银会员（2026年9月25日）',
+      '日本金融科技协会（Fintech協会）创业企业会员（2026年10月14日）',
+      '区块链推进协会（BCCC）（2026年10月30日）',
+    ],
+    siteLabel: 'Pages',
+    contact: 'Contact',
+    rights: '© 2026 x402株式会社',
+  },
 }
 
 const LEGAL: { label: Localized; href: string }[] = [
-  { label: { ja: 'プライバシーポリシー', en: 'Privacy Policy' }, href: '/privacy.html' },
-  { label: { ja: '免責事項', en: 'Disclaimer' }, href: '/disclaimer.html' },
-  { label: { ja: '情報セキュリティ基本方針', en: 'Information Security Policy' }, href: '/security.html' },
+  { label: { ja: 'プライバシーポリシー', en: 'Privacy Policy', zh: '隐私政策' }, href: '/privacy.html' },
+  { label: { ja: '免責事項', en: 'Disclaimer', zh: '免责声明' }, href: '/disclaimer.html' },
+  { label: { ja: '情報セキュリティ基本方針', en: 'Information Security Policy', zh: '信息安全基本方针' }, href: '/security.html' },
 ]
 
 export function Footer() {
