@@ -99,10 +99,10 @@ export function WeeklyNumbers() {
   const { lang } = useLang()
   const t = COPY[lang]
   return (
-    <section id="numbers" className="relative z-10 max-w-6xl mx-auto px-6 py-14 md:py-20">
+    <div id="security" className="relative max-w-6xl mx-auto px-6 pt-14 md:pt-20">
       <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease }}>
-        <SectionEyebrow label="Numbers" tag={t.tag} heading />
-        <p className="mt-3 text-xs text-fg/45">{t.asOf}</p>
+        <SectionEyebrow label="Security for Agent Payments" heading />
+        <p className="mt-3 text-xs text-fg/45">{t.tag}・{t.asOf}</p>
       </motion.div>
 
       {/* Headline numbers, side by side, no frame */}
@@ -169,6 +169,6 @@ export function WeeklyNumbers() {
           <p className="mt-3 text-[11px] leading-[1.6] text-fg/45">{t.buyScope}</p>
         </div>
       </div>
-    </section>
+    </div>
   )
 }

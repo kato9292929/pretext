@@ -18,10 +18,10 @@ export function Home() {
         <AgentShowcase showPayMcp />
       </section>
       <Featured />
-      <WeeklyNumbers />
       <section className="relative z-10 overflow-hidden pb-16 md:pb-24">
-        <MarketIssues />
+        <WeeklyNumbers />
         <EndpointTeaser />
+        <MarketIssues />
       </section>
       <News />
       <Team />

@@ -228,8 +228,7 @@ export function MarketIssues() {
         viewport={{ once: true }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       >
-        <h3 className="text-xl md:text-2xl font-semibold tracking-tight text-fg">{t.eyebrow}</h3>
-        <p className="mt-3 max-w-3xl text-sm text-fg/60 leading-[1.8]">{t.lead}</p>
+        <p className="max-w-3xl text-sm text-fg/60 leading-[1.8]">{t.lead}</p>
         <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-[11px] text-fg/55">
           {t.legend.map(([k, label]) => (
             <span key={k} className="inline-flex items-center gap-1.5">

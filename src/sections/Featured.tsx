@@ -522,7 +522,7 @@ export function Featured() {
         viewport={{ once: true }}
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
       >
-        <SectionEyebrow label="Products" tag="Security for Agent Payments" heading />
+        <SectionEyebrow label="Products" heading />
         <p className="mt-6 text-fg/60 text-base leading-[1.7] max-w-3xl">{INTRO[lang]}</p>
       </motion.div>
 
