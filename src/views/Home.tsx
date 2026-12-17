@@ -1,11 +1,10 @@
 import { Hero } from '../sections/Hero'
-import { Featured } from '../sections/Featured'
+import { Featured, PoC } from '../sections/Featured'
 import { News } from '../sections/News'
 import { AgentShowcase } from '../sections/AgentShowcase'
 import { AgenticIntro } from '../sections/AgenticIntro'
 import { EndpointTeaser } from '../sections/EndpointTeaser'
 import { MarketIssues } from '../sections/MarketIssues'
-import { Services } from '../sections/Services'
 import { Team } from '../sections/Team'
 import { WeeklyNumbers } from '../sections/WeeklyNumbers'
 
@@ -25,7 +24,7 @@ export function Home() {
       </section>
       <News />
       <Team />
-      <Services />
+      <PoC />
     </>
   )
 }
