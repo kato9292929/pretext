@@ -34,7 +34,7 @@ export function AgenticIntro() {
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       className="relative max-w-6xl mx-auto px-6 mb-12 md:mb-16"
     >
-      <h2 className="text-2xl md:text-3xl font-semibold tracking-tight holo">{t.title}</h2>
+      <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-fg scan">{t.title}</h2>
       <p className="mt-4 max-w-2xl text-sm md:text-base text-fg/65 leading-[1.85]">{t.body}</p>
       <div className="mt-6">
         <Pill label={t.cta} href="/about.html" gold />
