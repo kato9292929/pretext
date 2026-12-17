@@ -98,7 +98,6 @@ function Head({ source, date }: { source: string; date: string }) {
 export function WeeklyNumbers() {
   const { lang } = useLang()
   const t = COPY[lang]
-  const c3 = BUY[0]
   return (
     <section id="numbers" className="relative z-10 max-w-6xl mx-auto px-6 py-14 md:py-20">
       <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease }}>
@@ -106,7 +105,8 @@ export function WeeklyNumbers() {
         <p className="mt-3 text-xs text-fg/45">{t.asOf}</p>
       </motion.div>
 
-      <div className="mt-10 grid gap-5 lg:grid-cols-3">
+      {/* Headline numbers, side by side, no frame */}
+      <div className="mt-10 grid grid-cols-2 gap-6 md:gap-10">
         {CARDS.map((c, i) => (
           <motion.div
             key={c.source}
@@ -114,48 +114,43 @@ export function WeeklyNumbers() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, ease, delay: i * 0.08 }}
-            className="liquid-glass flex flex-col rounded-2xl border border-fg/10 p-6"
           >
+            <p className="text-4xl sm:text-5xl md:text-7xl font-semibold tracking-tight text-fg tabular-nums">{c.big}</p>
+            <p className="mt-3 text-sm md:text-base text-fg/70">{c.bigLabel[lang]}</p>
+            <p className="mt-1 text-[11px] text-fg/45">{c.source}・{c.date[lang]}</p>
+          </motion.div>
+        ))}
+      </div>
+
+      {/* Details */}
+      <div className="mt-14 grid gap-10 border-t border-fg/10 pt-10 lg:grid-cols-3">
+        {CARDS.map((c) => (
+          <div key={c.source} className="flex flex-col">
             <Head source={c.source} date={c.date[lang]} />
-            <p className="mt-6 text-4xl md:text-5xl font-semibold tracking-tight text-fg tabular-nums">{c.big}</p>
-            <p className="mt-2 text-sm text-fg/65">{c.bigLabel[lang]}</p>
-            <dl className="mt-6 divide-y divide-fg/10 border-t border-fg/10">
-              {c.rows.map((r) => (
+            <dl className="mt-4 divide-y divide-fg/10 border-t border-fg/10">
+              {[{ label: c.bigLabel, value: c.big }, ...c.rows].map((r) => (
                 <div key={r.label.en} className="flex items-baseline justify-between gap-3 py-2.5">
                   <dt className="text-[13px] text-fg/60">{r.label[lang]}</dt>
                   <dd className="text-sm font-medium text-fg tabular-nums">
                     {r.value}
-                    {r.sub && <span className="ml-1.5 text-[11px] font-normal text-fg/45">{r.sub}</span>}
+                    {'sub' in r && r.sub && <span className="ml-1.5 text-[11px] font-normal text-fg/45">{r.sub}</span>}
                   </dd>
                 </div>
               ))}
             </dl>
-            {c.note && <p className="mt-auto pt-5 text-[11px] leading-[1.6] text-fg/45">{c.note[lang]}</p>}
-          </motion.div>
+            {c.note && <p className="mt-3 text-[11px] leading-[1.6] text-fg/45">{c.note[lang]}</p>}
+          </div>
         ))}
 
         {/* Purchase check */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, ease, delay: 0.16 }}
-          className="liquid-glass flex flex-col rounded-2xl border border-fg/10 p-6"
-        >
+        <div className="flex flex-col">
           <Head source="Seller Probe" date={t.buyDate} />
-          <p className="mt-6 text-4xl md:text-5xl font-semibold tracking-tight text-fg tabular-nums">
-            {c3.n}
-            <span className="ml-1 text-xl md:text-2xl font-medium text-fg/45">/ {BUY_TOTAL}</span>
-          </p>
-          <p className="mt-2 text-sm text-fg/65">{t.buyBig}</p>
-
-          <div className="mt-6 flex h-2.5 overflow-hidden rounded-full bg-fg/5" aria-hidden="true">
+          <div className="mt-4 flex h-2 overflow-hidden rounded-full bg-fg/5" aria-hidden="true">
             {BUY.filter((b) => b.n > 0).map((b) => (
               <span key={b.code} className={`${b.tone} border-r border-bg/60 last:border-r-0`} style={{ width: `${(b.n / BUY_TOTAL) * 100}%` }} />
             ))}
           </div>
-
-          <dl className="mt-4 divide-y divide-fg/10 border-t border-fg/10">
+          <dl className="mt-3 divide-y divide-fg/10 border-t border-fg/10">
             {BUY.map((b) => (
               <div key={b.code} className="flex items-baseline justify-between gap-3 py-1.5">
                 <dt className="flex items-center gap-2 text-[12px] text-fg/60">
@@ -171,8 +166,8 @@ export function WeeklyNumbers() {
               <dd className="text-[13px] font-medium text-fg tabular-nums">{t.paidValue}</dd>
             </div>
           </dl>
-          <p className="mt-auto pt-5 text-[11px] leading-[1.6] text-fg/45">{t.buyScope}</p>
-        </motion.div>
+          <p className="mt-3 text-[11px] leading-[1.6] text-fg/45">{t.buyScope}</p>
+        </div>
       </div>
     </section>
   )
