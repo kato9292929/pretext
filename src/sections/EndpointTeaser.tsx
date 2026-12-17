@@ -67,7 +67,7 @@ export function EndpointTeaser() {
     >
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h3 className="text-xl md:text-2xl font-semibold tracking-tight text-fg scan">{t.title}</h3>
+          <h3 className="text-xl md:text-2xl font-semibold tracking-tight text-fg">{t.title}</h3>
           <p className="mt-2 text-sm text-fg/55">{t.lead}</p>
         </div>
         <a href={PROBE} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm text-fg/80 hover:text-gold transition-colors">

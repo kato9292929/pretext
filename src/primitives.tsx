@@ -75,7 +75,7 @@ export function SectionEyebrow({
       <div className="inline-flex items-center gap-3">
         <span
           className={`text-2xl md:text-3xl tracking-tight ${
-            dim ? 'font-medium text-fg/40' : 'font-semibold text-fg scan'
+            dim ? 'font-medium text-fg/40' : 'font-semibold text-fg'
           }`}
         >
           {label}
