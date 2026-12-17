@@ -143,7 +143,7 @@ export function Wordmark({ className = 'text-xl' }: { className?: string }) {
 export const NAV_LINKS = [
   { label: { ja: 'About', en: 'About', zh: 'About' }, href: '/about.html' },
   { label: { ja: 'Endpoint', en: 'Endpoint', zh: 'Endpoint' }, href: '/products.html' },
-  { label: { ja: 'Journal', en: 'Journal', zh: 'Journal' }, href: '/research.html' },
+  { label: { ja: 'Journal', en: 'Journal', zh: 'Journal' }, href: 'https://note.com/x402inc' },
 ]
 
 export const CONTACT_EMAIL = 'hello@x402jp.com'
