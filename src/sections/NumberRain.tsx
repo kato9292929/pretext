@@ -23,7 +23,7 @@ const TRIPLE = '402'
 // Noise palette follows the dark ribbon (periwinkle, violet, magenta, cyan,
 // mint, peach), a shade deeper so digits read on the light background. Gold
 // stays reserved for the 402 accent.
-const NOISE_COLORS = ['#6f7ce8', '#8f6fe8', '#e06ad6', '#3fc4d2', '#4cc98d', '#e88c70']
+const NOISE_COLORS = ['#0891b2', '#7c3aed', '#c026d3', '#d97706', '#059669', '#06b6d4']
 const BINARY_COLOR = '#3fc4d2'
 const GOLD = '#b8912f'
 const FADE = 'rgba(245, 242, 236, 0.12)' // cream light bg, for the fade trail

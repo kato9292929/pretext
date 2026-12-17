@@ -37,7 +37,7 @@ export function Layout({
       {/* Fixed fullscreen background video, recolored into a multicolor aurora ribbon (dark theme) */}
       {/* Black base: until the video paints, the colour overlay blends onto black
           instead of showing as a bare rainbow gradient */}
-      <div className="bg-media fixed inset-0 z-0 pointer-events-none" style={{ isolation: 'isolate', background: '#000' }}>
+      <div className="bg-media fixed inset-0 z-0 pointer-events-none" style={{ isolation: 'isolate', background: '#151517' }}>
         <video
           autoPlay
           loop
@@ -56,8 +56,8 @@ export function Layout({
           className="absolute inset-0"
           style={{
             background:
-              // periwinkle → violet → magenta → cyan → mint → yellow → peach
-              'linear-gradient(100deg, #7E8BF0 0%, #9B7BF2 17%, #F57CE6 33%, #5EE3EC 54%, #7EF0A8 68%, #F2D57A 84%, #F5A98E 100%)',
+              // AgentPay402 holo palette: cyan → violet → pink → yellow → mint → cyan
+              'linear-gradient(105deg, #8FF5FF 0%, #C9A7FF 20%, #FF9BE8 38%, #FFF3B0 55%, #9EFFD8 72%, #8FF5FF 100%)',
             mixBlendMode: 'color',
             opacity: 0.85,
           }}
