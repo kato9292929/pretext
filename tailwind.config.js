@@ -11,7 +11,7 @@ export default {
         gold: 'rgb(var(--gold) / <alpha-value>)',
       },
       fontFamily: {
-        sans: ['Outfit', 'Noto Sans JP', 'system-ui', 'sans-serif'],
+        sans: ['Inter', 'Noto Sans JP', 'system-ui', 'sans-serif'],
       },
     },
   },

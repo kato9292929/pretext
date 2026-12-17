@@ -1,5 +1,5 @@
 import { motion } from 'motion/react'
-import { CONTACT_EMAIL, Pill } from '../primitives'
+import { CONTACT_EMAIL, Pill, gradientStyle } from '../primitives'
 import { useLang, type Lang } from '../i18n'
 // LogoMarquee is hidden for now; logos will move into Products.
 
@@ -11,10 +11,12 @@ export function Hero() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-        className="holo-glow text-4xl md:text-7xl font-medium tracking-tight leading-[0.95]"
+        className="text-4xl md:text-7xl font-semibold tracking-tight leading-[0.9]"
       >
-        <span className="block holo">The agentic economy</span>
-        <span className="block holo">runs on x402.</span>
+        <span className="block text-fg">The agentic economy</span>
+        <span className="block animate-shiny" style={gradientStyle}>
+          runs on x402.
+        </span>
       </motion.h1>
 
       <motion.div
