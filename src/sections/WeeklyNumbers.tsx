@@ -53,10 +53,13 @@ const BUY: { code: string; label: Localized; n: number; tone: string }[] = [
   { code: '—', label: { ja: '判定なし', en: 'No verdict', zh: '无判定' }, n: 1, tone: 'bg-fg/5' },
 ]
 const BUY_TOTAL = 80
+// measured hosts (23,413) minus hosts returning a payable 402 (4,961)
+const UNPAYABLE = '18,452'
 
-const COPY: Record<Lang, { lead: string; tag: string; asOf: string; buyDate: string; buyBig: string; buyScope: string; paid: string; paidValue: string }> = {
+const COPY: Record<Lang, { lead: string; unpayable: string; tag: string; asOf: string; buyDate: string; buyBig: string; buyScope: string; paid: string; paidValue: string }> = {
   ja: {
     lead: 'x402 市場の多くの API は、まだ正しく決済できる状態にありません。私たちは毎週 seller を KYA し、信頼性の高い x402 市場づくりを支援します。',
+    unpayable: '払える 402 を返さなかったホスト',
     tag: '今週の数字',
     asOf: '実行日はいずれも UTC',
     buyDate: '購入による測定・2026年12月14日',
@@ -67,6 +70,7 @@ const COPY: Record<Lang, { lead: string; tag: string; asOf: string; buyDate: str
   },
   en: {
     lead: 'Many APIs in the x402 market still can’t be paid for correctly. Every week we run KYA on sellers to help build a trustworthy x402 market.',
+    unpayable: 'Hosts not returning a payable 402',
     tag: 'This week',
     asOf: 'All run dates are UTC',
     buyDate: 'Purchase check · Dec 14, 2026',
@@ -77,6 +81,7 @@ const COPY: Record<Lang, { lead: string; tag: string; asOf: string; buyDate: str
   },
   zh: {
     lead: 'x402 市场中的许多 API 仍无法被正确支付。我们每周对 seller 进行 KYA，助力构建高可信度的 x402 市场。',
+    unpayable: '未返回可支付 402 的主机',
     tag: '本周数据',
     asOf: '运行日期均为 UTC',
     buyDate: '购买测量・2026年12月14日',
@@ -110,7 +115,7 @@ export function WeeklyNumbers() {
       </motion.div>
 
       {/* Headline numbers, side by side, no frame */}
-      <div className="mt-10 grid grid-cols-2 gap-6 md:gap-10">
+      <div className="mt-10 grid grid-cols-2 gap-6 md:gap-10 lg:grid-cols-3">
         {CARDS.map((c, i) => (
           <motion.div
             key={c.source}
@@ -124,6 +129,11 @@ export function WeeklyNumbers() {
             <p className="mt-1 text-[11px] text-fg/45">{c.source}・{c.date[lang]}</p>
           </motion.div>
         ))}
+        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease, delay: 0.16 }}>
+          <p className="text-4xl sm:text-5xl md:text-7xl font-semibold tracking-tight text-[#F2545B] tabular-nums">{UNPAYABLE}</p>
+          <p className="mt-3 text-sm md:text-base text-[#F2545B]/90">{t.unpayable}</p>
+          <p className="mt-1 text-[11px] text-fg/45">Seller Probe・{CARDS[1].date[lang]}</p>
+        </motion.div>
       </div>
 
       {/* Details */}

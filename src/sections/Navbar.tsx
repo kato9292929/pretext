@@ -61,6 +61,7 @@ export function Navbar() {
             <motion.a
               key={link.href}
               href={link.href}
+              {...(link.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
               initial={{ opacity: 0, y: -6 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, ease: 'easeOut', delay: 0.1 + i * 0.05 }}
@@ -104,6 +105,7 @@ export function Navbar() {
               <a
                 key={link.href}
                 href={link.href}
+                {...(link.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                 onClick={() => setOpen(false)}
                 className="block px-4 py-3 rounded-xl text-fg/80 text-base font-medium hover:bg-fg/5 hover:text-fg transition-colors"
               >
