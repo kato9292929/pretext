@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { motion } from 'motion/react'
 import { SectionEyebrow } from '../primitives'
 import { useLang, type Lang, type Localized } from '../i18n'
@@ -42,51 +43,86 @@ const CARDS: Card[] = [
   },
 ]
 
-// Purchase results, Dec 14 (31 providers, 80 endpoints)
-const BUY: { code: string; label: Localized; n: number; tone: string }[] = [
-  { code: 'C3', label: { ja: '届いた・説明どおり', en: 'Delivered, as described', zh: '已交付・与说明一致' }, n: 34, tone: 'bg-fg/90' },
-  { code: 'C2', label: { ja: '届いた・説明と違う', en: 'Delivered, not as described', zh: '已交付・与说明不符' }, n: 5, tone: 'bg-fg/55' },
-  { code: 'C4', label: { ja: '届いた・形は確認できない', en: 'Delivered, shape not checkable', zh: '已交付・无法确认格式' }, n: 4, tone: 'bg-fg/35' },
-  { code: 'C1', label: { ja: '払ったが届かない', en: 'Paid, not delivered', zh: '已付款但未交付' }, n: 0, tone: 'bg-fg/20' },
-  { code: 'B1–B4', label: { ja: '送金に至らなかった', en: 'Payment not completed', zh: '未完成转账' }, n: 22, tone: 'bg-fg/20' },
-  { code: 'A1–A2', label: { ja: '決済の前に止めた', en: 'Stopped before paying', zh: '付款前停止' }, n: 14, tone: 'bg-fg/10' },
-  { code: '—', label: { ja: '判定なし', en: 'No verdict', zh: '无判定' }, n: 1, tone: 'bg-fg/5' },
+// Purchase results. Rows follow Seller Probe criteria v3; counts come from
+// https://probe.x402jp.com/data/curated.json (runs[]). The Dec 14 run is built in;
+// after each weekly purchase the page reads the newest run from that file.
+type Counts = Record<string, number>
+type Run = { date: string; endpoints: number; counts: Counts }
+const sum = (c: Counts, keys: string[]) => keys.reduce((n, k) => n + (c[k] ?? 0), 0)
+const ROWS: { code: string; keys: string[]; label: Localized; tone: string }[] = [
+  { code: 'C3', keys: ['C3'], label: { ja: '届いた・説明どおり', en: 'Delivered, as described', zh: '已交付・与说明一致' }, tone: 'bg-fg/90' },
+  { code: 'C2', keys: ['C2'], label: { ja: '届いた・説明と違う', en: 'Delivered, not as described', zh: '已交付・与说明不符' }, tone: 'bg-fg/55' },
+  { code: 'C4', keys: ['C4'], label: { ja: '届いた・形は確認できない', en: 'Delivered, shape not checkable', zh: '已交付・无法确认格式' }, tone: 'bg-fg/35' },
+  { code: 'C1', keys: ['C1'], label: { ja: '払ったが届かない', en: 'Paid, not delivered', zh: '已付款但未交付' }, tone: 'bg-fg/20' },
+  { code: 'B1–B4', keys: ['B1', 'B2', 'B3', 'B4'], label: { ja: '送金に至らなかった', en: 'Payment not completed', zh: '未完成转账' }, tone: 'bg-fg/20' },
+  { code: 'A1–A3', keys: ['A1', 'A2', 'A3'], label: { ja: '決済の前に止めた', en: 'Stopped before paying', zh: '付款前停止' }, tone: 'bg-fg/10' },
+  { code: '—', keys: ['not_measured'], label: { ja: '未測定（Probe 側で購入を試せていない）', en: 'Not measured (the Probe could not try the purchase)', zh: '未测量（Probe 未能尝试购买）' }, tone: 'bg-zinc-500' },
 ]
-const BUY_TOTAL = 80
+// Built-in run (Dec 14): 31 providers, 43 settled, about 0.49 USDC paid
+const BASE_RUN: Run = { date: '2026-12-14', endpoints: 80, counts: { A1: 11, A2: 3, A3: 0, B1: 0, B2: 3, B3: 7, B4: 0, C1: 0, C2: 5, C3: 34, C4: 4, not_measured: 13 } }
+const CURATED = 'https://probe.x402jp.com/data/curated.json'
+
+function useLatestRun(): Run {
+  const [run, setRun] = useState<Run>(BASE_RUN)
+  useEffect(() => {
+    let live = true
+    fetch(CURATED)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        const runs: Run[] = Array.isArray(d?.runs) ? d.runs : []
+        const latest = runs.filter((x) => x?.date && x?.counts && x?.endpoints).sort((x, y) => (x.date < y.date ? 1 : -1))[0]
+        if (live && latest && latest.date > BASE_RUN.date) setRun(latest)
+      })
+      .catch(() => {})
+    return () => {
+      live = false
+    }
+  }, [])
+  return run
+}
+
+function runDate(date: string, lang: Lang) {
+  const [y, m, d] = date.split('-').map(Number)
+  if (lang === 'en') return `${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m - 1]} ${d}, ${y}`
+  return `${y}年${m}月${d}日`
+}
 // measured hosts (23,413) minus hosts returning a payable 402 (4,961)
 const UNPAYABLE = '18,452'
 
-const COPY: Record<Lang, { lead: string; unpayable: string; tag: string; asOf: string; buyDate: string; buyBig: string; buyScope: string; paid: string; paidValue: string }> = {
+const COPY: Record<Lang, { lead: string; unpayable: string; tag: string; asOf: string; buyDate: string; buyBig: string; buyScope: string; buyScopeN: (n: number) => string; paid: string; paidValue: string }> = {
   ja: {
-    lead: 'x402 市場の多くの API は、まだ正しく決済できる状態にありません。私たちは毎週 seller を KYA し、信頼性の高い x402 市場づくりを支援します。',
+    lead: 'x402 市場の多くの API は、まだ正しく決済できる状態にありません。x402 Seller Probe は、実際の USDC で毎週テスト購入してデータが届くかを確かめ、代金の入金先を Arkham のデータで分析（KYA）します。信頼性の高い x402 市場づくりを支援します。',
     unpayable: '払える 402 を返さなかったホスト',
     tag: '今週の数字',
     asOf: '実行日はいずれも UTC',
-    buyDate: '購入による測定・2026年12月14日',
+    buyDate: '購入による測定・',
     buyBig: '説明どおり届いた（C3）',
     buyScope: '31事業者の 80 エンドポイント中。市場全体の割合ではありません',
+    buyScopeN: (n) => `${n} エンドポイント中。市場全体の割合ではありません`,
     paid: '決済が確定した 43 件の支払い合計',
     paidValue: '約 0.49 USDC',
   },
   en: {
-    lead: 'Many APIs in the x402 market still can’t be paid for correctly. Every week we run KYA on sellers to help build a trustworthy x402 market.',
+    lead: 'Many APIs in the x402 market still can’t be paid for correctly. Every week, x402 Seller Probe makes test purchases in real USDC to check that data arrives, and uses Arkham data to analyze who receives the money (KYA). This helps build a trustworthy x402 market.',
     unpayable: 'Hosts not returning a payable 402',
     tag: 'This week',
     asOf: 'All run dates are UTC',
-    buyDate: 'Purchase check · Dec 14, 2026',
+    buyDate: 'Purchase check · ',
     buyBig: 'Delivered as described (C3)',
     buyScope: 'Of 80 endpoints from 31 providers, not a market-wide rate',
+    buyScopeN: (n) => `Of ${n} endpoints, not a market-wide rate`,
     paid: 'Total paid across 43 settled payments',
     paidValue: '≈ 0.49 USDC',
   },
   zh: {
-    lead: 'x402 市场中的许多 API 仍无法被正确支付。我们每周对 seller 进行 KYA，助力构建高可信度的 x402 市场。',
+    lead: 'x402 市场中的许多 API 仍无法被正确支付。x402 Seller Probe 每周使用真实 USDC 进行测试购买，确认数据是否送达，并利用 Arkham 数据分析收款方（KYA），助力构建高可信度的 x402 市场。',
     unpayable: '未返回可支付 402 的主机',
     tag: '本周数据',
     asOf: '运行日期均为 UTC',
-    buyDate: '购买测量・2026年12月14日',
+    buyDate: '购买测量・',
     buyBig: '按说明交付（C3）',
     buyScope: '31 家提供方的 80 个端点中，并非全市场比例',
+    buyScopeN: (n) => `${n} 个端点中，并非全市场比例`,
     paid: '43 笔已确认支付的合计金额',
     paidValue: '约 0.49 USDC',
   },
@@ -106,6 +142,9 @@ function Head({ source, date }: { source: string; date: string }) {
 export function WeeklyNumbers() {
   const { lang } = useLang()
   const t = COPY[lang]
+  const run = useLatestRun()
+  const base = run.date === BASE_RUN.date
+  const rows = ROWS.map((r) => ({ ...r, n: sum(run.counts, r.keys) })).map((r) => (r.code === 'A1–A3' && !(run.counts.A3 > 0) ? { ...r, code: 'A1–A2' } : r))
   return (
     <div id="security" className="relative max-w-6xl mx-auto px-6 pt-14 md:pt-20">
       <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease }}>
@@ -158,14 +197,14 @@ export function WeeklyNumbers() {
 
         {/* Purchase check */}
         <div className="flex flex-col">
-          <Head source="Seller Probe" date={t.buyDate} />
+          <Head source="Seller Probe" date={t.buyDate + runDate(run.date, lang)} />
           <div className="mt-4 flex h-2 overflow-hidden rounded-full bg-fg/5" aria-hidden="true">
-            {BUY.filter((b) => b.n > 0).map((b) => (
-              <span key={b.code} className={`${b.tone} border-r border-bg/60 last:border-r-0`} style={{ width: `${(b.n / BUY_TOTAL) * 100}%` }} />
+            {rows.filter((b) => b.n > 0).map((b) => (
+              <span key={b.code} className={`${b.tone} border-r border-bg/60 last:border-r-0`} style={{ width: `${(b.n / run.endpoints) * 100}%` }} />
             ))}
           </div>
           <dl className="mt-3 divide-y divide-fg/10 border-t border-fg/10">
-            {BUY.map((b) => (
+            {rows.map((b) => (
               <div key={b.code} className="flex items-baseline justify-between gap-3 py-1.5">
                 <dt className="flex items-center gap-2 text-[12px] text-fg/60">
                   <span className={`h-2 w-2 shrink-0 rounded-full ${b.tone}`} />
@@ -175,12 +214,14 @@ export function WeeklyNumbers() {
                 <dd className="text-[13px] font-medium text-fg tabular-nums">{b.n}</dd>
               </div>
             ))}
-            <div className="flex items-baseline justify-between gap-3 py-1.5">
-              <dt className="text-[12px] text-fg/60">{t.paid}</dt>
-              <dd className="text-[13px] font-medium text-fg tabular-nums">{t.paidValue}</dd>
-            </div>
+            {base && (
+              <div className="flex items-baseline justify-between gap-3 py-1.5">
+                <dt className="text-[12px] text-fg/60">{t.paid}</dt>
+                <dd className="text-[13px] font-medium text-fg tabular-nums">{t.paidValue}</dd>
+              </div>
+            )}
           </dl>
-          <p className="mt-3 text-[11px] leading-[1.6] text-fg/45">{t.buyScope}</p>
+          <p className="mt-3 text-[11px] leading-[1.6] text-fg/45">{base ? t.buyScope : t.buyScopeN(run.endpoints)}</p>
         </div>
       </div>
     </div>

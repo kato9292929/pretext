@@ -51,7 +51,7 @@ const COPY = {
     stagesTitle: '探して、測って、競わせて、払って、使う',
     stages: [
       ['探す', 'x402 Endpoint', '支払える API を毎日集めたカタログから、売り手を見つける。'],
-      ['測る', 'x402 Seller Probe', '払う前に、402・決済・納品が本当に動くかをスコアで確かめる。'],
+      ['測る', 'x402 Seller Probe', '支払う前に、データが届くか、代金を受け取るのは誰かを確かめる。'],
       ['競わせる', 'x402 RFQ Market', '条件を出し、売り手に見積もりを競わせる（devnet）。'],
       ['払う', 'x402 Autonomous Agent', '当社の買い手が、毎朝 06:00 JST に per-call で実際に払っている。'],
       ['使う', 'OSD・JIN・Intelligence', '買ったデータで判断する。自社のデータも同じ方法で売っている。'],
@@ -101,7 +101,7 @@ const COPY = {
     stagesTitle: 'Find, measure, compete, pay, use',
     stages: [
       ['Find', 'x402 Endpoint', 'Find sellers in a catalog of payable APIs collected every day.'],
-      ['Measure', 'x402 Seller Probe', 'Before paying, check with a score that the 402, payment and delivery actually work.'],
+      ['Measure', 'x402 Seller Probe', 'Before paying, check whether the data arrives and who receives the money.'],
       ['Compete', 'x402 RFQ Market', 'Post conditions and have sellers compete on quotes (devnet).'],
       ['Pay', 'x402 Autonomous Agent', 'Our own buyer really pays per-call every morning at 06:00 JST.'],
       ['Use', 'OSD · JIN · Intelligence', 'Decide with the data you bought. We sell our own data the same way.'],
@@ -151,7 +151,7 @@ const COPY = {
     stagesTitle: '发现、评估、竞价、支付、使用',
     stages: [
       ['发现', 'x402 Endpoint', '从每天收集的可支付 API 目录中找到卖方。'],
-      ['评估', 'x402 Seller Probe', '支付前，用评分确认 402、支付和交付是否真正可用。'],
+      ['评估', 'x402 Seller Probe', '支付前，确认数据是否送达，以及由谁收款。'],
       ['竞价', 'x402 RFQ Market', '提出条件，让卖方竞相报价（devnet）。'],
       ['支付', 'x402 Autonomous Agent', '本公司的买方每天早上 06:00 JST 以 per-call 方式实际支付。'],
       ['使用', 'OSD・JIN・Intelligence', '用购买的数据做判断。本公司的数据也以同样方式出售。'],

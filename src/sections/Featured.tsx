@@ -381,13 +381,20 @@ const LOGO = {
   Polygon: '/logos/stack/polygon.png',
   JPYC: '/logos/stack/jpyc.png',
   Exa: '/logos/stack/exa.png',
+  Arkham: '/logos/stack/arkham.png',
+  Nansen: '/logos/stack/nansen.png',
+  CoinGecko: '/logos/stack/coingecko.png',
+  Avalanche: '/logos/stack/avalanche.svg',
+  Kaia: '/logos/stack/kaia.png',
+  Lightning: '/logos/stack/lightning.svg',
 } as const
 type Tech = keyof typeof LOGO
 
 // What each product runs on / pays with, as stated in our product pages and notes
 const TECH: Record<string, Tech[]> = {
-  probe: ['Base', 'Solana', 'USDC'],
-  mcp: ['Claude.ai', 'Muse', 'Phantom', 'Rabby', 'Base', 'Solana', 'Polygon', 'USDC', 'JPYC'],
+  probe: ['Base', 'Solana', 'USDC', 'Arkham'],
+  mcp: ['Claude.ai', 'Muse', 'Phantom', 'Rabby', 'Crossmint', 'Base', 'Solana', 'Polygon', 'Avalanche', 'Kaia', 'Lightning', 'USDC', 'JPYC'],
+  aaMain: ['Claude', 'Nansen', 'CoinGecko', 'Circle Wallets', 'Base', 'Solana', 'USDC'],
   security: ['Claude Code'],
   aa: ['Railway', 'Circle Wallets', 'Base', 'Solana', 'USDC', 'World ID', 'Arc'],
   osd: ['Claude', 'Base', 'Solana', 'USDC'],
@@ -440,7 +447,7 @@ const MAIN: Main[] = [
     key: 'probe',
     name: 'x402 Seller Probe',
     image: '/products/seller-probe.webp',
-    line: { ja: '毎週実際に買って、届くかを測る', en: 'Buys every week and measures what gets delivered', zh: '每周实际购买，检测是否交付' },
+    line: { ja: '毎週テスト購入し、Arkhamで入金先も調べる決済分析', en: 'Payment analysis: weekly test purchases, plus Arkham data on who gets paid', zh: '支付分析：每周测试购买，并用 Arkham 数据分析收款方' },
     status: { ja: '稼働中', en: 'Live', zh: '运行中' },
     href: 'https://probe.x402jp.com/',
     cta: SITE,
@@ -461,6 +468,15 @@ const MAIN: Main[] = [
     line: { ja: 'seller の x402 決済コードを11項目で点検', en: 'Reviews a seller’s x402 payment code on 11 items', zh: '从 11 项检查卖方的 x402 支付代码' },
     status: { ja: '稼働中', en: 'Live', zh: '运行中' },
     href: 'https://securitycheck.x402jp.com/',
+    cta: SITE,
+  },
+  {
+    key: 'aaMain',
+    name: 'x402 Autonomous Agent',
+    image: '/products/aa.webp',
+    line: { ja: 'Nansen などの x402 対応データを1回ごとに買い、Claude の判断と取引の記録を公開', en: 'Buys x402 data such as Nansen’s one call at a time, and publishes Claude’s decisions and trade records', zh: '逐次购买 Nansen 等 x402 数据，并公开 Claude 的判断与交易记录' },
+    status: { ja: 'アルファ', en: 'Alpha', zh: 'Alpha' },
+    href: 'https://aa.x402jp.com/',
     cta: SITE,
   },
 ]
@@ -507,7 +523,6 @@ const POC_PRODUCTS: { key: Key; group: Localized }[] = [
   { key: 'osd', group: { ja: 'PRODUCE（データ生成）', en: 'PRODUCE (data)', zh: 'PRODUCE（数据生成）' } },
   { key: 'jin', group: { ja: 'PRODUCE（データ生成）', en: 'PRODUCE (data)', zh: 'PRODUCE（数据生成）' } },
   { key: 'rfq', group: { ja: 'MARKET（市場）', en: 'MARKET', zh: 'MARKET（市场）' } },
-  { key: 'aa', group: { ja: 'CONSUME（消費）', en: 'CONSUME', zh: 'CONSUME（消费）' } },
 ]
 
 export function Featured() {
@@ -525,7 +540,7 @@ export function Featured() {
       </motion.div>
 
       {/* Main products */}
-      <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-10 grid gap-5 sm:grid-cols-2">
         {MAIN.map((m, k) => (
           <MainCard key={m.name} m={m} lang={lang} k={k} />
         ))}
@@ -553,7 +568,7 @@ export function PoC() {
 
         <DiagramProvider className="mt-8">
           {/* PoC products: cards, three on top and two below */}
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2">
             {POC_PRODUCTS.map(({ key, group }) => {
               const p = byKey[key]
               const href = p.live ?? p.links[0]?.href

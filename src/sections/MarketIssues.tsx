@@ -78,7 +78,7 @@ const ACTIONS: { when: Localized; title: Localized; body: Localized; refs: strin
   {
     when: L('①②の前', 'Before ①②', '①②之前'),
     title: L('実購入の記録を引く', 'Look up real purchase records', '查阅实际购买记录'),
-    body: L('Seller Probe は実在の事業者のエンドポイントを使い方どおりに買い、届いたか・説明どおりかをエンドポイントごとに公開する（11/9：払った62件中50件が説明どおり）', 'Seller Probe buys real operators’ endpoints as documented and publishes, per endpoint, whether it arrived and matched the description (Nov 9: 50 of 62 paid matched)', 'Seller Probe 按使用说明实际购买真实运营方的端点，并按端点公开是否送达、是否与说明一致（11/9：已支付的 62 个中 50 个与说明一致）'),
+    body: L('Seller Probe は実在の事業者のエンドポイントを使い方どおりに買い、届いたか・説明どおりかをエンドポイントごとに公開する（12/14：払った43件はすべて届き、34件が説明どおり）', 'Seller Probe buys real operators’ endpoints as documented and publishes, per endpoint, whether it arrived and matched the description (Dec 14: all 43 paid purchases arrived, 34 as described)', 'Seller Probe 按使用说明实际购买真实运营方的端点，并按端点公开是否送达、是否与说明一致（12/14：已支付的 43 个全部送达，其中 34 个与说明一致）'),
     refs: 'B3–B7 · S2–S5',
   },
   {
@@ -110,7 +110,7 @@ const COPY = {
     segs: '該当セグメント',
     actionsTitle: 'buyer の手元で今できること',
     source:
-      '出典：x402 Protocol Specification v2、arXiv:2605.11781、arXiv:2605.30998、arXiv:2607.19545、GHSA-qr2g-p6q7-w82m、各社公開資料、x402 Endpoint（2026年11月2日取得）、Seller Probe 実購入記録（2026年10月28日〜11月9日）、nohumans.directory 公開購入記録、Decixa 月次レポート（dev.to）、Circle Agent Marketplace（2026年11月10日時点）。',
+      '出典：x402 Protocol Specification v2、arXiv:2605.11781、arXiv:2605.30998、arXiv:2607.19545、GHSA-qr2g-p6q7-w82m、各社公開資料、x402 Endpoint（2026年11月2日取得）、Seller Probe 実購入記録（2026年10月28日〜11月9日、12月14日）、nohumans.directory 公開購入記録、Decixa 月次レポート（dev.to）、Circle Agent Marketplace（2026年11月10日時点）。',
     pdf: 'PDF で見る',
   },
   en: {
@@ -127,7 +127,7 @@ const COPY = {
     segs: 'Segments',
     actionsTitle: 'What a buyer can do today',
     source:
-      'Sources: x402 Protocol Specification v2, arXiv:2605.11781, arXiv:2605.30998, arXiv:2607.19545, GHSA-qr2g-p6q7-w82m, public materials from each company, x402 Endpoint (fetched Nov 2, 2026), Seller Probe purchase records (Oct 28 – Nov 9, 2026), nohumans.directory public purchase records, Decixa monthly report (dev.to), Circle Agent Marketplace (as of Nov 10, 2026).',
+      'Sources: x402 Protocol Specification v2, arXiv:2605.11781, arXiv:2605.30998, arXiv:2607.19545, GHSA-qr2g-p6q7-w82m, public materials from each company, x402 Endpoint (fetched Nov 2, 2026), Seller Probe purchase records (Oct 28 – Nov 9, Dec 14, 2026), nohumans.directory public purchase records, Decixa monthly report (dev.to), Circle Agent Marketplace (as of Nov 10, 2026).',
     pdf: 'View as PDF',
   },
   zh: {
@@ -144,7 +144,7 @@ const COPY = {
     segs: '对应细分',
     actionsTitle: '买方现在就能做的事',
     source:
-      '来源：x402 Protocol Specification v2、arXiv:2605.11781、arXiv:2605.30998、arXiv:2607.19545、GHSA-qr2g-p6q7-w82m、各公司公开资料、x402 Endpoint（2026年11月2日获取）、Seller Probe 实际购买记录（2026年10月28日〜11月9日）、nohumans.directory 公开购买记录、Decixa 月度报告（dev.to）、Circle Agent Marketplace（截至2026年11月10日）。',
+      '来源：x402 Protocol Specification v2、arXiv:2605.11781、arXiv:2605.30998、arXiv:2607.19545、GHSA-qr2g-p6q7-w82m、各公司公开资料、x402 Endpoint（2026年11月2日获取）、Seller Probe 实际购买记录（2026年10月28日〜11月9日、12月14日）、nohumans.directory 公开购买记录、Decixa 月度报告（dev.to）、Circle Agent Marketplace（截至2026年11月10日）。',
     pdf: '查看 PDF',
   },
 }
