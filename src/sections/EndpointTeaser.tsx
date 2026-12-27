@@ -11,14 +11,14 @@ const PROBE = 'https://probe.x402jp.com/'
 type Row = { name: string; logo?: string; mono?: string; party: '1P' | '3P'; via?: string; cat: string; price: string; count: number }
 
 const ROWS: Row[] = [
-  { name: 'QuickNode', logo: 'quicknode.ico', party: '1P', via: 'quicknode.com', cat: 'Other', price: 'From $0.001', count: 142 },
-  { name: 'Apify', logo: 'apify-via.ico', party: '3P', cat: 'Messaging', price: 'From $0.005', count: 97 },
-  { name: 'OpenAI', mono: 'OP', party: '3P', cat: 'Messaging', price: 'From $0.001', count: 60 },
-  { name: 'Messari', logo: 'messari.svg', party: '1P', via: 'messari.io', cat: 'Media', price: 'Free', count: 47 },
-  { name: 'Google', logo: 'google-via.ico', party: '3P', via: 'via fetcher.sh', cat: 'Messaging', price: 'From $0.003', count: 45 },
-  { name: 'Replicate', logo: 'replicate-via.png', party: '3P', via: 'via Locus', cat: 'Messaging', price: 'From $0.003', count: 44 },
+  { name: 'QuickNode', logo: 'quicknode.ico', party: '1P', via: 'quicknode.com', cat: 'Compute', price: 'From $0.001', count: 142 },
+  { name: 'Apify', logo: 'apify-via.ico', party: '3P', cat: 'Data', price: 'From $0.005', count: 97 },
+  { name: 'OpenAI', mono: 'OP', party: '3P', cat: 'Compute', price: 'From $0.001', count: 60 },
+  { name: 'Messari', logo: 'messari.svg', party: '1P', via: 'messari.io', cat: 'Data', price: 'From $0.15', count: 47 },
+  { name: 'Google', logo: 'google-via.ico', party: '3P', via: 'via fetcher.sh', cat: 'Search', price: 'From $0.003', count: 45 },
+  { name: 'Replicate', logo: 'replicate-via.png', party: '3P', via: 'via Locus', cat: 'Compute', price: 'From $0.003', count: 44 },
   { name: 'Vybe Network', logo: 'vybe-network.ico', party: '1P', via: 'vybenetwork.xyz', cat: 'Data', price: 'From $0.012', count: 44 },
-  { name: 'Exa', logo: 'exa.png', party: '1P', via: 'exa.ai', cat: 'Search', price: 'Free', count: 43 },
+  { name: 'Exa', logo: 'exa.png', party: '1P', via: 'exa.ai', cat: 'Search', price: 'From $0.001', count: 43 },
   { name: 'Nansen', logo: 'nansen.png', party: '1P', via: 'nansen.ai', cat: 'Trading', price: 'From $0.01', count: 41 },
   { name: 'Polymarket', logo: 'polymarket-via.png', party: '3P', cat: 'Trading', price: 'From $0.001', count: 34 },
 ]

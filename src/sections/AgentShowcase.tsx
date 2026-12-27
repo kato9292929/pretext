@@ -62,7 +62,7 @@ const SLIDES: Slide[] = [
     agent: 'x402',
     budget: { ja: 'AgentPay402・Phantom で承認', en: 'AgentPay402 · approve in Phantom', zh: 'AgentPay402・在 Phantom 中授权' },
     ask: { ja: 'AgentPay402で、Nansen の smart money netflow を買って', en: 'With AgentPay402, buy Nansen’s smart money netflow', zh: '用 AgentPay402 购买 Nansen 的 smart money netflow' },
-    found: { ja: 'Seller Probe：delivered（スコア 97.1）', en: 'Seller Probe: delivered (score 97.1)', zh: 'Seller Probe：delivered（评分 97.1）' },
+    found: { ja: 'Seller Probe：決済してよい（直近の購入は説明どおり届いた）', en: 'Seller Probe: OK to pay (last purchase arrived as described)', zh: 'Seller Probe：可以支付（最近一次购买与说明一致）' },
     answer: { ja: '承認リンクを用意しました。承認するまで支払われません。', en: 'Approval link ready. Nothing is paid until you approve.', zh: '已准备好授权链接。授权前不会支付。' },
     paid: { ja: '$0.05・Solana（USDC）・承認後に支払い', en: '$0.05 · Solana (USDC) · paid on approval', zh: '$0.05・Solana（USDC）・授权后支付' },
     rail: 'x402',
@@ -183,18 +183,27 @@ function Callouts({ side, label, items, active, extra }: { side: 'left' | 'right
 const PAY_MCP = {
   ja: {
     title: 'x402 × パーソナルエージェント',
+    apBody: 'AgentPay402 MCP を Claude や Muse につなぐと、会話の中で有料 API のデータを1回ごとに購入できます。決済は、承認リンクで金額と提供元を確かめて、自分のウォレットで1件ずつ承認します。Phantom・Rabby・MetaMask のほか、Base では拡張機能の要らない Crossmint のパスキーウォレットも使えます。Base・Solana・Polygon・Avalanche・Kaia の5つのチェーンと Lightning に対応しています。',
+    apLink: 'AgentPay402 のサイト',
+    apNote: '自社サービス（アルファ版）',
     body: 'Coinbase の Payments MCP（Agentic Wallet MCP）を Claude Desktop・Claude Code・Codex CLI・Gemini CLI などにつなぐと、メールで作ったウォレットから x402 で払えます。入金は Coinbase Onramp（USDC）、上限は1回・1セッションごとに設定でき、Base・Polygon・Solana に対応しています。',
     docs: 'ドキュメント',
     note: '外部サービス（Coinbase 提供）',
   },
   en: {
     title: 'x402 × personal agents',
+    apBody: 'Connect AgentPay402 MCP to Claude or Muse and buy data from paid APIs one request at a time in the conversation. For each payment, you check the amount and the provider on an approval link and approve it in your own wallet: Phantom, Rabby or MetaMask, or on Base a Crossmint passkey wallet with no browser extension. It supports five chains (Base, Solana, Polygon, Avalanche and Kaia) and Lightning.',
+    apLink: 'AgentPay402 site',
+    apNote: 'Our service (alpha)',
     body: 'Connect Coinbase’s Payments MCP (Agentic Wallet MCP) to Claude Desktop, Claude Code, Codex CLI, Gemini CLI and others, and the agent pays over x402 from a wallet created with your email. Fund it with Coinbase Onramp (USDC), set limits per call and per session; Base, Polygon and Solana are supported.',
     docs: 'Docs',
     note: 'External service (by Coinbase)',
   },
   zh: {
     title: 'x402 × 个人智能体',
+    apBody: '将 AgentPay402 MCP 接入 Claude 或 Muse，即可在对话中按次购买付费 API 的数据。每笔支付都通过授权链接确认金额和提供方，并在自己的钱包中逐笔授权。除 Phantom、Rabby、MetaMask 外，在 Base 上还可使用无需浏览器扩展的 Crossmint 通行密钥钱包。支持 Base、Solana、Polygon、Avalanche、Kaia 五条链以及 Lightning。',
+    apLink: 'AgentPay402 网站',
+    apNote: '自有服务（Alpha 版）',
     body: '将 Coinbase 的 Payments MCP（Agentic Wallet MCP）接入 Claude Desktop、Claude Code、Codex CLI、Gemini CLI 等，即可从用邮箱创建的钱包通过 x402 支付。通过 Coinbase Onramp（USDC）充值，可按单次和单个会话设置上限，支持 Base、Polygon 和 Solana。',
     docs: '文档',
     note: '外部服务（由 Coinbase 提供）',
@@ -206,7 +215,15 @@ function PayMcpNote({ lang }: { lang: Lang }) {
   return (
     <div className="max-w-xs rounded-xl border border-fg/15 bg-fg/[0.04] p-4 backdrop-blur-sm">
       <p className="text-sm font-semibold text-fg">{t.title}</p>
-      <p className="mt-2 text-xs text-fg/60 leading-[1.8]">{t.body}</p>
+      <p className="mt-2 text-xs text-fg/60 leading-[1.8]">{t.apBody}</p>
+      <div className="mt-3 text-xs">
+        <a href="https://agentpay.x402jp.com/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-fg/75 hover:text-gold transition-colors">
+          {t.apLink}
+          <ArrowUpRight className="h-3 w-3" />
+        </a>
+      </div>
+      <p className="mt-2 text-[11px] text-fg/40">{t.apNote}</p>
+      <p className="mt-4 border-t border-fg/10 pt-4 text-xs text-fg/60 leading-[1.8]">{t.body}</p>
       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
         <a href="https://docs.cdp.coinbase.com/payments-mcp/welcome" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-fg/75 hover:text-gold transition-colors">
           Payments MCP {t.docs}
