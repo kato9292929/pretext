@@ -30,15 +30,15 @@ const COPY = {
     payNote:
       '金額・チェーン・手数料支払い者は決め打ちにせず、402が提示する値を使う。複数チェーンを提示する場合はクライアント側で選ぶ。x402対応クライアント（@x402/fetch など）を使えば往復は自動。機械可読な定義は各ホストの /.well-known/x402.json にある。',
     endpointsHead: 'Endpoints',
-    agentHead: 'これらを毎日叩いているエージェント',
+    agentHead: 'x402 Autonomous Agent',
     agentDesc:
-      '当社の自律エージェント（AA）は、Base mainnet上のオンチェーンidentity（ERC-8004、agentId 55560）を持ち、毎日06:00 JSTに上記のエンドポイントを叩いて、1コールずつUSDCで決済している。決済の署名は Circle Developer-Controlled Wallet が行う。',
-    agentRunHead: '直近の稼働（2026年7月23日 06:00 JST）',
+      '当社の x402 Autonomous Agent は、Nansen や CoinGecko などの x402 対応データを Base・Solana の USDC で1回ごとに買い、買ったデータをもとに Claude が判断します。当社の資金で動かす社内の検証で、顧客向けのサービスや投資助言ではありません。',
+    agentRunHead: 'すべての判断と取引の記録',
     agentVerify:
       '支払いはすべてオンチェーンに記録され、Basescan / Solscan で検証できる。同じエンドポイントは、誰でも同じ手順で叩ける。',
     catalogHead: 'Products',
     catalogIntro:
-      'x402 Inc.のプロダクトはすべて、実装しながら市場を検証するためにあります。Phase 1（データインフラ）→ Phase 2（エコシステム）→ Phase 3（プライバシー・決済出口）の3フェーズで設計されています。',
+      'AI エージェントが払う瞬間の安全性のためのプロダクトと、x402 で買える日本株データ。',
     catalogListHead: 'Product catalog（プロトタイプ）',
     x402Eyebrow: 'Protocol',
     x402Tag: 'x402とは',
@@ -50,8 +50,8 @@ const COPY = {
     readSpec: '仕様を読む',
     stanceTag: 'x402 Inc. の立ち位置',
     stance: [
-      'x402 Inc. はリサーチ会社です。x402対応のエンドポイント、独自データ、それを叩くエージェントを自ら作り、観測と検証の instruments として使います。',
-      '固有データを外部有料フィードとしてper-callで売っても価値を捕まえる回路がない——だから Onchain Stock Data や Japan Inflation Nowcall は「データ供給事業」ではなく、リサーチ・観測の装置として置きます。自社の閉域で回すものは「内部経済」であり、検証できるのは形式と記録であって実需ではありません。',
+      'x402 Inc. は、x402（HTTP 402 の決済プロトコル）での AI エージェントの決済の安全性のためのプロダクトを作る東京の会社です。主なプロダクトは x402 Seller Probe、AgentPay402 MCP、x402 Security Check、x402 Autonomous Agent です。',
+      'x402 プロトコルの運営者ではない、独立した会社です。EDINET402 などの日本株データや Japan Inflation Nowcall は、x402 で1回ごとに買える自社データとして提供しています。',
     ],
   },
   en: {
@@ -69,15 +69,15 @@ const COPY = {
     payNote:
       'Don’t hardcode amount / chain / fee-payer — use the values the 402 offers. If it presents multiple chains, the client chooses. An x402-capable client (@x402/fetch, etc.) handles the round-trip automatically. Machine-readable definitions live at each host’s /.well-known/x402.json.',
     endpointsHead: 'Endpoints',
-    agentHead: 'The agent that calls these every day',
+    agentHead: 'x402 Autonomous Agent',
     agentDesc:
-      'Our autonomous agent (AA) has an on-chain identity on Base mainnet (ERC-8004, agentId 55560). Every day at 06:00 JST it calls the endpoints above, settling in USDC one call at a time. Circle’s Developer-Controlled Wallet signs the payments.',
-    agentRunHead: 'Most recent run (2026-07-23, 06:00 JST)',
+      'Our x402 Autonomous Agent buys x402 data from sellers such as Nansen and CoinGecko one call at a time in USDC on Base and Solana, and Claude makes the decision from the data it bought. It is an in-house test run with our own funds, not a service for customers and not investment advice.',
+    agentRunHead: 'Every decision and trade record',
     agentVerify:
       'Every payment is recorded on-chain and verifiable on Basescan / Solscan. Anyone can call the same endpoints with the same steps.',
     catalogHead: 'Products',
     catalogIntro:
-      'Every x402 Inc. product exists to validate the market while building it. Designed in three phases: Phase 1 (data infrastructure) → Phase 2 (ecosystem) → Phase 3 (privacy & payment exit).',
+      'Products for the safety of the moment an AI agent pays, and Japanese stock data you can buy over x402.',
     catalogListHead: 'Product catalog (prototype)',
     x402Eyebrow: 'Protocol',
     x402Tag: 'What is x402',
@@ -89,8 +89,8 @@ const COPY = {
     readSpec: 'Read the spec',
     stanceTag: 'x402 Inc.',
     stance: [
-      'x402 Inc. is a research company. We build x402-enabled endpoints, proprietary data, and the agents that call them, and use them as instruments for observation and verification.',
-      'Selling proprietary data as an external paid feed per-call has no circuit to capture value — so Onchain Stock Data and Japan Inflation Nowcall are placed as instruments for research and observation, not a “data supply business.” What we run in our own closed loop is an internal economy; what can be verified is the form and the records, not real demand.',
+      'x402 Inc. is a Tokyo-based company that builds products for the safety of AI agent payments over x402, the HTTP 402 payment protocol. Its main products are x402 Seller Probe, AgentPay402 MCP, x402 Security Check and x402 Autonomous Agent.',
+      'x402 Inc. is an independent company, not the operator of the x402 protocol. Japanese stock data such as EDINET402, and Japan Inflation Nowcall, are our own data, sold one call at a time over x402.',
     ],
   },
   zh: {
@@ -108,15 +108,15 @@ const COPY = {
     payNote:
       '金额・链・手续费支付方不要写死，应使用402提供的值。若提供多条链，由客户端选择。使用支持 x402 的客户端（@x402/fetch 等）即可自动完成往返。机器可读的定义位于各主机的 /.well-known/x402.json。',
     endpointsHead: 'Endpoints',
-    agentHead: '每天调用这些端点的智能体',
+    agentHead: 'x402 Autonomous Agent',
     agentDesc:
-      '本公司的自主智能体（AA）在 Base mainnet 上拥有链上 identity（ERC-8004，agentId 55560），每天06:00 JST 调用上述端点，逐次以 USDC 支付。支付签名由 Circle Developer-Controlled Wallet 完成。',
-    agentRunHead: '最近一次运行（2026年7月23日 06:00 JST）',
+      '本公司的 x402 Autonomous Agent 以 Base・Solana 上的 USDC 逐次购买 Nansen、CoinGecko 等支持 x402 的数据，并由 Claude 根据所购数据作出判断。这是以本公司资金运行的内部验证，并非面向客户的服务，也不构成投资建议。',
+    agentRunHead: '全部判断与交易记录',
     agentVerify:
       '所有支付均记录在链上，可在 Basescan / Solscan 上验证。任何人都可以按相同步骤调用相同的端点。',
     catalogHead: 'Products',
     catalogIntro:
-      'x402 Inc. 的所有产品，都是为了在实现的同时验证市场而存在。按 Phase 1（数据基础设施）→ Phase 2（生态）→ Phase 3（隐私・支付出口）三个阶段设计。',
+      '保障 AI 智能体支付瞬间安全性的产品，以及可通过 x402 购买的日本股票数据。',
     catalogListHead: 'Product catalog（原型）',
     x402Eyebrow: 'Protocol',
     x402Tag: '什么是 x402',
@@ -128,8 +128,8 @@ const COPY = {
     readSpec: '阅读规范',
     stanceTag: 'x402 Inc. 的定位',
     stance: [
-      'x402 Inc. 是一家研究公司。我们亲自构建支持 x402 的端点、独有数据以及调用它们的智能体，并将其用作观测与验证的 instruments。',
-      '即使把独有数据作为外部付费数据源按次调用出售，也没有获取价值的回路——因此 Onchain Stock Data 和 Japan Inflation Nowcall 不是“数据供应业务”，而是定位为研究・观测的装置。在本公司闭环内运转的是“内部经济”，能够验证的是形式与记录，而非真实需求。',
+      'x402 Inc. 是一家位于东京的公司，致力于打造保障 AI 智能体通过 x402（HTTP 402 支付协议）进行支付时安全性的产品。主要产品有 x402 Seller Probe、AgentPay402 MCP、x402 Security Check 和 x402 Autonomous Agent。',
+      'x402 Inc. 是独立公司，并非 x402 协议的运营方。EDINET402 等日本股票数据以及 Japan Inflation Nowcall，是可通过 x402 按次购买的自有数据。',
     ],
   },
 } satisfies Record<Lang, Record<string, unknown>>
@@ -178,38 +178,58 @@ const GROUPS: Group[] = [
   },
 ]
 
-const RUN: { label: Localized; detail: Localized }[] = [
+
+// Main products (same set as the home page) plus EDINET402
+const MAIN_PRODUCTS: Product[] = [
   {
-    label: { ja: '市況の取得', en: 'Market fetch', zh: '获取市场行情' },
-    detail: {
-      ja: '15エンドポイントを順に叩く。決済 $1.85 USDC / 9トランザクション / 40秒。',
-      en: 'Calls 15 endpoints in order. Paid $1.85 USDC / 9 transactions / 40s.',
-      zh: '依次调用15个端点。支付 $1.85 USDC / 9笔交易 / 40秒。',
+    name: 'x402 Seller Probe',
+    badge: '',
+    desc: {
+      ja: 'x402 の seller から、使い方どおりに毎週買い、届いたものを公開する。代金の入金先（payTo）も、制裁リストと Arkham のデータで調べる。稼働中。',
+      en: 'Buys from x402 sellers every week, the way their docs say, and publishes what came back. It also looks into the address each seller is paid at (payTo), using sanctions lists and Arkham data. Live.',
+      zh: '每周按照说明从 x402 的 seller 购买，并公开收到的内容。同时利用制裁名单和 Arkham 数据调查每个 seller 的收款地址（payTo）。运行中。',
     },
+    links: [{ label: 'Site', href: 'https://probe.x402jp.com/' }, { label: 'MCP', href: 'https://probe.x402jp.com/mcp' }],
   },
   {
-    label: { ja: '日次の判断', en: 'Daily decision', zh: '每日判断' },
-    detail: {
-      ja: '取得したデータからその日の判断を1件記録。',
-      en: 'Records one decision for the day.',
-      zh: '根据获取的数据记录当天的1项判断。',
+    name: 'AgentPay402 MCP',
+    badge: '',
+    desc: {
+      ja: 'Claude や Muse の会話から、x402 の有料 API を1回ごとに買う。利用者が自分のウォレットで承認するまで支払われない。アルファ版。',
+      en: 'Buy from x402 paid APIs one request at a time from a conversation in Claude or Muse. Nothing is paid until the user approves the payment in their own wallet. Alpha.',
+      zh: '在 Claude 或 Muse 的对话中按次购买 x402 付费 API。在用户用自己的钱包授权之前不会支付。Alpha 版。',
     },
+    links: [{ label: 'Site', href: 'https://agentpay.x402jp.com/' }, { label: 'MCP', href: 'https://agentpay.x402jp.com/mcp' }],
   },
   {
-    label: { ja: '実績データの購入', en: 'Buying record data', zh: '购买实绩数据' },
-    detail: {
-      ja: 'OSDのalpha 5本を1コールずつ購入し、取得したスナップショットを追記型で保存。各 $0.01、5本すべて200。',
-      en: 'Buys the 5 alpha endpoints one call each and appends each snapshot. $0.01 each, all 5 returned 200.',
-      zh: '逐次调用购买 OSD 的5个 alpha 端点，并以追加方式保存获取的快照。每个 $0.01，5个全部返回200。',
+    name: 'x402 Security Check',
+    badge: '',
+    desc: {
+      ja: 'x402 で決済を受ける API サーバーのコードを点検し、指摘をファイルと行番号つきで返す。無料、API キーや登録は不要。完全な監査ではなく、指摘がないことは脆弱性がないことを意味しない。稼働中。',
+      en: 'Reviews the code of an API server that takes x402 payments and reports findings with file and line numbers. Free, no API key or sign-in. It is not a full audit; no findings does not mean no vulnerabilities. Live.',
+      zh: '检查通过 x402 收款的 API 服务器代码，并附上文件和行号返回问题。免费，无需 API 密钥或注册。这不是完整审计，没有问题并不代表没有漏洞。运行中。',
     },
+    links: [{ label: 'Site', href: 'https://securitycheck.x402jp.com/' }, { label: 'GitHub', href: 'https://github.com/kato9292929/x402-security-check' }],
   },
   {
-    label: { ja: '追加の購入', en: 'Extra purchases', zh: '追加购买' },
-    detail: {
-      ja: '銘柄データとオンチェーンデータを追加取得。この回の支出 $0.03（上限 $0.20）。',
-      en: 'Fetches extra stock and on-chain data. Spend $0.03 this run (cap $0.20).',
-      zh: '追加获取个股数据与链上数据。本次支出 $0.03（上限 $0.20）。',
+    name: 'x402 Autonomous Agent',
+    badge: '',
+    desc: {
+      ja: 'Nansen や CoinGecko などの x402 対応データを1回ごとに買い、Claude の判断と取引の記録を公開する。当社の資金で動かす社内の検証で、投資助言ではない。アルファ版。',
+      en: 'Buys x402 data from sellers such as Nansen and CoinGecko one call at a time, and publishes Claude’s decisions and trade records. An in-house test with our own funds, not investment advice. Alpha.',
+      zh: '逐次购买 Nansen、CoinGecko 等支持 x402 的数据，并公开 Claude 的判断与交易记录。以本公司资金运行的内部验证，不构成投资建议。Alpha 版。',
     },
+    links: [{ label: 'Site', href: 'https://aa.x402jp.com/' }, { label: 'Decisions', href: 'https://aa.x402jp.com/decisions' }],
+  },
+  {
+    name: 'EDINET402',
+    badge: '',
+    desc: {
+      ja: 'EDINET の開示書類をもとにした日本株データを、証券コードで1社ずつ買う。公開買付け・大量保有報告・自己株式の取得・臨時報告・財務に対応。アカウント・API キー・契約は不要。アルファ版。',
+      en: 'Japanese stock data based on EDINET filings, bought one company at a time by securities code. Covers tender offers, large shareholding reports, share buybacks, extraordinary reports and financials. No account, API key or subscription. Alpha.',
+      zh: '基于 EDINET 披露文件的日本股票数据，按证券代码逐家公司购买。涵盖要约收购、大量持股报告、股份回购、临时报告和财务数据。无需账户、API 密钥或订阅。Alpha 版。',
+    },
+    links: [{ label: 'Docs', href: 'https://osd.x402jp.com/docs/edinet' }, { label: 'MCP', href: 'https://osd.x402jp.com/api/mcp' }],
   },
 ]
 
@@ -436,19 +456,6 @@ const PHASES: Phase[] = [
     categories: [
       {
         items: [
-          {
-            name: 'Japan x402 APIs',
-            badge: HTTP402,
-            desc: {
-              ja: '日本のデータAPIにAIエージェント向けのper-callオンチェーン決済を実装。18本のエンドポイント（気象・地震・不動産・法人・人口統計等）をx402対応で提供。',
-              en: 'Adds agent-native per-call on-chain payments to Japanese data APIs. Provides 18 x402-enabled endpoints (weather, earthquakes, real estate, corporate, demographics, etc.).',
-              zh: '为日本的数据 API 实现面向 AI 智能体的按次调用链上支付。以 x402 方式提供18个端点（气象・地震・房地产・法人・人口统计等）。',
-            },
-            links: [
-              { label: 'note', href: 'https://note.com/x402inc/n/ncf3a3c9aed6f' },
-              { label: 'URL', href: 'https://apijapan.vercel.app' },
-            ],
-          },
           {
             name: 'x402 Oracle',
             badge: HTTP402,
@@ -722,6 +729,11 @@ export function Products() {
       <section className="relative z-10 max-w-4xl mx-auto px-6 pt-10 md:pt-14 pb-2 border-t border-fg/10">
         <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-fg">{t.catalogHead}</h2>
         <p className="mt-6 text-sm md:text-base text-fg/70 leading-[1.8] max-w-3xl">{t.catalogIntro}</p>
+        <div className="mt-8 grid sm:grid-cols-2 gap-5">
+          {MAIN_PRODUCTS.map((product) => (
+            <ProductCard key={product.name} product={product} lang={lang} />
+          ))}
+        </div>
       </section>
 
       {/* How to Pay */}
@@ -782,15 +794,15 @@ export function Products() {
       <section className="relative z-10 max-w-4xl mx-auto px-6 py-10 md:py-14">
         <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-fg">{t.agentHead}</h2>
         <p className="mt-4 text-sm text-fg/70 leading-[1.7]">{t.agentDesc}</p>
-        <p className="mt-6 text-xs uppercase tracking-widest text-fg/40">{t.agentRunHead}</p>
-        <div className="mt-4 grid gap-3">
-          {RUN.map((r) => (
-            <div key={r.label.en} className="liquid-glass rounded-xl p-4">
-              <p className="text-sm font-semibold text-fg">{r.label[lang]}</p>
-              <p className="mt-1 text-xs text-fg/60 leading-[1.7]">{r.detail[lang]}</p>
-            </div>
-          ))}
-        </div>
+        <a
+          href="https://aa.x402jp.com/decisions"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-5 inline-flex items-center gap-1.5 text-sm text-fg/70 px-4 py-2 rounded-full border border-fg/15 hover:bg-fg/5 transition-colors"
+        >
+          {t.agentRunHead}
+          <ArrowUpRight className="w-3.5 h-3.5" />
+        </a>
         <p className="mt-6 text-xs text-fg/50 leading-[1.7]">{t.agentVerify}</p>
       </section>
 

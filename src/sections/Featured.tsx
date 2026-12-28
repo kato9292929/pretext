@@ -130,9 +130,9 @@ const PRODUCTS: Product[] = [
 /* ── Node faces (short lines shown inside the diagram boxes) ─────────────── */
 
 const FACE: Record<Key, { sub: Localized[] }> = {
-  endpoint: { sub: [{ ja: '161,826 エンドポイント・13,701 ホスト', en: '161,826 endpoints · 13,701 hosts', zh: '161,826 个端点・13,701 个主机' }] },
+  endpoint: { sub: [{ ja: '332,308 エンドポイント・24,916 ホスト', en: '332,308 endpoints · 24,916 hosts', zh: '332,308 个端点・24,916 个主机' }] },
   aa: { sub: [{ ja: '毎朝 06:00 JST に per-call で購入する買い手', en: 'A buyer that pays per-call every morning at 06:00 JST', zh: '每天早上 06:00 JST 以 per-call 方式购买的买方' }] },
-  osd: { sub: [{ ja: 'x402 で売る自社データ：カタリスト採点', en: 'Our data on x402: catalyst scoring', zh: '在 x402 上出售的自有数据：催化剂评分' }] },
+  osd: { sub: [{ ja: 'x402 で売る日本株データ：EDINET402（開示書類）・カタリスト採点', en: 'Japanese stock data on x402: EDINET402 (filings) and catalyst scoring', zh: '在 x402 上出售的日本股票数据：EDINET402（披露文件）・催化剂评分' }] },
   jin: { sub: [{ ja: 'x402 で売る自社データ：食品物価指数', en: 'Our data on x402: food price index', zh: '在 x402 上出售的自有数据：食品物价指数' }] },
   rfq: {
     sub: [
@@ -387,6 +387,10 @@ const LOGO = {
   Avalanche: '/logos/stack/avalanche.svg',
   Kaia: '/logos/stack/kaia.png',
   Lightning: '/logos/stack/lightning.svg',
+  ChatGPT: '/logos/stack/chatgpt.png',
+  Codex: '/logos/stack/codex.svg',
+  Cursor: '/logos/stack/cursor.png',
+  'VS Code': '/logos/stack/vscode.png',
 } as const
 type Tech = keyof typeof LOGO
 
@@ -395,7 +399,7 @@ const TECH: Record<string, Tech[]> = {
   probe: ['Base', 'Solana', 'USDC', 'Arkham'],
   mcp: ['Claude.ai', 'Muse', 'Phantom', 'Rabby', 'Crossmint', 'Base', 'Solana', 'Polygon', 'Avalanche', 'Kaia', 'Lightning', 'USDC', 'JPYC'],
   aaMain: ['Claude', 'Nansen', 'CoinGecko', 'Circle Wallets', 'Base', 'Solana', 'USDC'],
-  security: ['Claude Code'],
+  security: ['Claude', 'Claude Code', 'ChatGPT', 'Codex', 'Cursor', 'VS Code'],
   aa: ['Railway', 'Circle Wallets', 'Base', 'Solana', 'USDC', 'World ID', 'Arc'],
   osd: ['Claude', 'Base', 'Solana', 'USDC'],
   jin: ['Solana', 'USDC'],
@@ -465,7 +469,7 @@ const MAIN: Main[] = [
     key: 'security',
     name: 'x402 Security Check',
     image: '/products/security-check.webp',
-    line: { ja: 'seller の x402 決済コードを11項目で点検', en: 'Reviews a seller’s x402 payment code on 11 items', zh: '从 11 项检查卖方的 x402 支付代码' },
+    line: { ja: 'seller の x402 決済コードを14項目で点検', en: 'Reviews a seller’s x402 payment code on 14 items', zh: '从 14 项检查卖方的 x402 支付代码' },
     status: { ja: '稼働中', en: 'Live', zh: '运行中' },
     href: 'https://securitycheck.x402jp.com/',
     cta: SITE,

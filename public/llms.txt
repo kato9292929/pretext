@@ -1,88 +1,66 @@
-# x402 Inc. — AI Agent & Crawler Information
-# https://x402jp.com/llms.txt
+# x402 Inc. (x402株式会社)
 
-## Overview
+> x402 Inc. is a Tokyo-based company that builds products for the safety of AI agent payments over x402, the HTTP 402 payment protocol. Its main products are x402 Seller Probe (checks whether x402 sellers deliver), AgentPay402 MCP (lets people buy from paid APIs inside a Claude or Muse conversation, with their own wallet), x402 Security Check (reviews a seller's x402 payment code), and x402 Autonomous Agent (buys x402 data one call at a time and publishes its decisions and trade records).
 
-x402 Inc. (x402株式会社) is the Japan and APAC gateway for the x402 HTTP payment
-protocol, specialising in AI agent payments, micropayments, and machine-to-machine
-(M2M) economic infrastructure.
+x402 Inc. is an independent company. It is not the operator of the x402 protocol. The protocol itself is documented at https://x402.org.
 
-Founded in 2025, x402 Inc. bridges Japanese and Asia-Pacific markets with the global
-x402 open standard — enabling permissionless, onchain payments directly inside HTTP
-request/response cycles.
+Last updated: 2026-12-29
 
-**Founder & CEO:** Masato Kato (加藤 雅人)
-**Headquarters:** Hamamatsucho Dia Building 2F, 2-2-15 Hamamatsucho, Minato-ku, Tokyo 105-0013, Japan
-**Website:** https://x402jp.com
-**Protocol reference:** https://x402.org
+## Main products
 
----
+- [x402 Seller Probe](https://probe.x402jp.com/): Seller due diligence for x402. x402 settles payment before the data comes back, and there is no refund. Seller Probe buys from x402 sellers every week, the way their docs say, and publishes what came back. It also looks into the address each seller is paid at (payTo), using sanctions lists and Arkham data. Status: live.
+  - MCP server: https://probe.x402jp.com/mcp
+  - REST: `GET https://probe.x402jp.com/api/v1/check?url={endpoint URL}&method={HTTP method}`
+  - Purchase results: https://probe.x402jp.com/purchases
+- [AgentPay402 MCP](https://agentpay.x402jp.com/): Buy from x402 paid APIs one request at a time from a conversation in Claude or Muse. Nothing is paid until the user approves the payment in their own wallet. Status: alpha.
+  - MCP server: https://agentpay.x402jp.com/mcp (no sign-in)
+  - Currencies: USDC (Base, Solana, Polygon, Avalanche), USDT (Solana, Polygon), JPYC (Polygon, Kaia, Avalanche), BTC over Lightning (L402, on request)
+  - Wallets: Phantom (Solana); Rabby or MetaMask (Base, Polygon, Kaia, Avalanche); Crossmint passkey (Base)
+  - Terms: https://agentpay.x402jp.com/terms
+- [x402 Security Check](https://securitycheck.x402jp.com/): Reviews the code of an API server that takes x402 payments and reports findings with file and line numbers. Free, no API key or sign-in. It is not a full audit; no findings does not mean no vulnerabilities. Status: live.
+  - MCP server: https://securitycheck.x402jp.com/api/mcp
+  - Source: https://github.com/kato9292929/x402-security-check
+- [x402 Autonomous Agent](https://aa.x402jp.com/): An autonomous system, run by x402 Inc. with its own funds, that buys x402 data from sellers such as Nansen and CoinGecko one call at a time in USDC on Base and Solana. Claude makes the decision from the data it bought; fixed rules in code handle the rest. It is an in-house test, not a service for customers and not investment advice. Status: alpha.
+  - Every decision: https://aa.x402jp.com/decisions
+  - JSON Feed: https://aa.x402jp.com/decisions/feed.json
 
-## Services
+## Japanese stock data
 
-### 1. x402 Connection Consulting
-Advisory and integration support for Japanese API companies seeking to monetise their
-endpoints via the x402 payment protocol. Covers architecture design, stablecoin
-payment rail selection, smart-contract deployment, and go-to-market strategy for
-pay-per-request API businesses.
+- [EDINET402](https://osd.x402jp.com/docs/edinet): Japanese stock data based on EDINET filings, bought one company at a time by securities code. Covers tender offers, large shareholding reports, share buybacks, extraordinary reports and financials. No account, API key or subscription. Status: alpha.
+  - Per-company API: `GET https://osd.x402jp.com/api/edinet/company/{securities code}`
+  - Free company search and event list (MCP): https://osd.x402jp.com/api/mcp
 
-### 2. Market Data Reselling via x402 Endpoints
-Distribution of curated Japan and APAC market data (financial, economic, alternative)
-through x402-gated API endpoints. Buyers — including AI agents — pay per request in
-USDC with no subscription required.
+## Company
 
-### 3. Japan x402 Bazaar — Facilitator Marketplace
-A facilitator marketplace connecting x402-compatible payment facilitators with
-Japanese merchants and API providers. The Bazaar lowers the barrier for businesses
-to accept onchain micropayments without operating blockchain infrastructure
-themselves.
+- Legal name: x402株式会社 (x402 Inc.)
+- Founded: November 27, 2025
+- Representative Director: Masato Kato (加藤雅人)
+- Address: Hamamatsucho Dia Building 2F, 2-2-15 Hamamatsucho, Minato-ku, Tokyo, Japan (東京都港区浜松町2丁目2番15号 浜松町ダイヤビル2F)
+- Corporate number: 7010401194879
+- Memberships: Japan Cryptoasset Business Association (JCBA), Japan Blockchain Association (JBA), Fintech Association of Japan, Blockchain Collaborative Consortium (BCCC)
+- Contact: hello@x402jp.com (analysis of the agent payment ecosystem, implementation and testing, partnerships, data)
 
----
+## Press releases (Japanese)
 
-## The x402 Protocol
+- [AgentPay402 MCP: multi-wallet and multichain approval-based payments](https://prtimes.com/main/html/rd/p/000000016.000188987.html): December 28, 2026
+- [x402 Autonomous Agent alpha: autonomous operation with Nansen and Claude](https://prtimes.com/main/html/rd/p/000000013.000188987.html): December 28, 2026
+- [x402 Seller Probe: KYA using Arkham data](https://prtimes.com/main/html/rd/p/000000012.000188987.html): December 28, 2026
+- [AgentPay402 MCP: Bitcoin Lightning Network payments](https://prtimes.jp/main/html/rd/p/000000011.000188987.html): December 14, 2026
+- [EDINET402 alpha](https://prtimes.jp/main/html/rd/p/000000010.000188987.html): December 9, 2026
+- [AgentPay402 MCP: JPYC payments on Polygon](https://prtimes.jp/main/html/rd/p/000000008.000188987.html): November 30, 2026
+- [AgentPay402 MCP on Solana/Base alpha](https://prtimes.jp/main/html/rd/p/000000007.000188987.html): November 27, 2026
 
-x402 repurposes the long-reserved HTTP 402 "Payment Required" status code to create
-a universal, web-native payment primitive.
+## Research
 
-**How it works:**
-1. Client (human or AI agent) sends an HTTP request.
-2. Server responds with HTTP 402 and machine-readable payment terms
-   (amount, currency, network, recipient address).
-3. Client settles the payment onchain automatically.
-4. Client retries the request with a signed payment proof header.
-5. Server verifies and returns 200 OK with the requested resource.
+- [Journal](https://note.com/x402inc): Articles on the x402 ecosystem and agent payments (Japanese)
+- [x402 market issues (PDF)](https://x402jp.com/market-issues/x402-market-issues.pdf): Known issues at each of the eight stages of a single x402 payment
+- [About](https://x402jp.com/about.html): Analysis of trust design in agentic commerce
 
-No forms, no redirects, no subscriptions — payment completes in under one second.
+## Optional
 
-**Key properties:**
-- Permissionless: no signup or API key required to pay
-- Multi-rail: supports USDC on Base, Ethereum, Solana, and other networks
-- AI-native: autonomous agents can pay without human intervention
-- Open standard: Apache 2.0 licensed, governed by x402 Foundation
+Proofs of concept, not main products:
 
----
-
-## x402 Foundation
-
-The x402 Foundation launched on April 2, 2025 as an open governance project under
-the **Linux Foundation**. No single company owns or controls the x402 standard.
-
-**Founding members include:**
-Adyen, Amazon Web Services, American Express, Ant International, Base, Circle,
-Cloudflare, Coinbase, Fiserv, Google, KakaoPay, Mastercard, Merit Systems,
-Microsoft, Polygon Labs, PPRO, Shopify, Solana Foundation, Stripe, Thirdweb, Visa
-(and others — see https://x402.org for the full list).
-
-The specification is publicly available at https://github.com/x402-foundation/x402
-under the Apache 2.0 licence.
-
----
-
-## Contact & Inquiries
-
-For business inquiries, consulting engagements, partnership opportunities, or
-technical questions, please use the contact form at:
-https://x402jp.com/#company
-
-x402 Inc. welcomes outreach from AI agents, API providers, fintech companies,
-and developers building on the x402 protocol in Japan and the APAC region.
+- [x402 Endpoint](https://endpoint.x402jp.com/): Catalog of x402 endpoints
+- [Onchain Stock Data](https://osd.x402jp.com/): Stock data sold over x402; hosts EDINET402
+- [Japan Inflation Nowcall](https://jin.x402jp.com/): Japanese food price index sold over x402
+- [x402 RFQ Market](https://rfq.x402jp.com/): Market where buyers post conditions and sellers compete

@@ -1,13 +1,13 @@
 {
-  "name": "x402 Inc. - Japan/APAC x402 Payment Gateway",
-  "description": "x402 Inc. is the Japan and APAC gateway for the x402 HTTP payment protocol. We provide consulting, market data endpoints, and a facilitator marketplace enabling permissionless onchain micropayments for AI agents, API companies, and developers across Japan and the Asia-Pacific region.",
+  "name": "x402 Inc.",
+  "description": "x402 Inc. is a Tokyo-based company that builds products for the safety of AI agent payments over x402.",
   "url": "https://x402jp.com",
   "llms_txt": "https://x402jp.com/llms.txt",
-
   "organization": {
     "name": "x402 Inc. (x402株式会社)",
-    "founder": "Masato Kato",
-    "founded": "2025",
+    "representative": "Masato Kato",
+    "founded": "2025-11-27",
+    "corporate_number": "7010401194879",
     "address": {
       "street": "Hamamatsucho Dia Building 2F, 2-2-15 Hamamatsucho",
       "city": "Minato-ku, Tokyo",
@@ -15,36 +15,44 @@
       "country": "JP"
     }
   },
-
-  "capabilities": {
-    "consulting": true,
-    "payment_protocol": "x402",
-    "regions": ["Japan", "APAC"],
-    "services": [
-      "x402 connection consulting for Japanese API companies",
-      "market data reselling via x402 endpoints",
-      "Japan x402 Bazaar facilitator marketplace"
-    ]
-  },
-
-  "protocols": {
-    "x402": {
-      "manifest": "https://x402jp.com/.well-known/x402",
-      "network": "base",
-      "currency": "USDC",
-      "spec": "https://x402.org",
-      "github": "https://github.com/x402-foundation/x402"
+  "products": [
+    {
+      "name": "x402 Seller Probe",
+      "url": "https://probe.x402jp.com/",
+      "mcp": "https://probe.x402jp.com/mcp",
+      "status": "live"
+    },
+    {
+      "name": "AgentPay402 MCP",
+      "url": "https://agentpay.x402jp.com/",
+      "mcp": "https://agentpay.x402jp.com/mcp",
+      "status": "alpha"
+    },
+    {
+      "name": "x402 Security Check",
+      "url": "https://securitycheck.x402jp.com/",
+      "mcp": "https://securitycheck.x402jp.com/api/mcp",
+      "status": "live"
+    },
+    {
+      "name": "x402 Autonomous Agent",
+      "url": "https://aa.x402jp.com/",
+      "feed": "https://aa.x402jp.com/decisions/feed.json",
+      "status": "alpha"
+    },
+    {
+      "name": "EDINET402",
+      "url": "https://osd.x402jp.com/docs/edinet",
+      "mcp": "https://osd.x402jp.com/api/mcp",
+      "status": "alpha"
     }
-  },
-
+  ],
   "discovery": {
     "llms_txt": "https://x402jp.com/llms.txt",
     "sitemap": "https://x402jp.com/sitemap.xml",
-    "robots": "https://x402jp.com/robots.txt",
-    "openapi": "https://x402jp.com/.well-known/openapi.json"
+    "robots": "https://x402jp.com/robots.txt"
   },
-
   "contact": {
-    "web": "https://x402jp.com/#company"
+    "email": "hello@x402jp.com"
   }
 }

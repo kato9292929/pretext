@@ -16,6 +16,39 @@ type NewsItem = {
 // Newest first. The first item is the large lead; the rest list on the right.
 const NEWS: NewsItem[] = [
   {
+    href: 'https://prtimes.com/main/html/rd/p/000000016.000188987.html',
+    image: '/news/agentpay-multichain.jpg',
+    tag: { ja: 'プレスリリース', en: 'Press release', zh: '新闻稿' },
+    title: {
+      ja: 'x402株式会社、ClaudeやMuseの会話からデータを購入できる「AgentPay402 MCP」α版において各ウォレット及びマルチチェーン対応による承認型エージェント決済の提供を拡充',
+      en: 'x402 Inc. expands approval-based agent payments with multi-wallet and multichain support in the alpha of AgentPay402 MCP, for buying data from Claude and Muse conversations',
+      zh: 'x402 Inc. 在可于 Claude 或 Muse 对话中购买数据的 “AgentPay402 MCP” Alpha 版中，通过支持多种钱包和多链，扩充授权型智能体支付功能',
+    },
+    date: '2026-12-28',
+  },
+  {
+    href: 'https://prtimes.com/main/html/rd/p/000000013.000188987.html',
+    image: '/news/aa-autonomous.jpg',
+    tag: { ja: 'プレスリリース', en: 'Press release', zh: '新闻稿' },
+    title: {
+      ja: 'x402株式会社、NansenとClaudeを活用した「x402 Autonomous Agent」α版で、x402対応データの購入から取引までの自律運用及び各エージェントごとのウォレット検証を開始',
+      en: 'x402 Inc. begins autonomous operation from the purchase of x402-enabled data through trading, and per-agent wallet testing, in the alpha of x402 Autonomous Agent using Nansen and Claude',
+      zh: 'x402 Inc. 在运用 Nansen 和 Claude 的 “x402 Autonomous Agent” Alpha 版中，开始从购买支持 x402 的数据到交易的自主运行，以及按智能体进行的钱包验证',
+    },
+    date: '2026-12-28',
+  },
+  {
+    href: 'https://prtimes.com/main/html/rd/p/000000012.000188987.html',
+    image: '/news/probe-kya.jpg',
+    tag: { ja: 'プレスリリース', en: 'Press release', zh: '新闻稿' },
+    title: {
+      ja: 'x402株式会社、x402対応APIの決済分析サービス「x402 Seller Probe」において、Arkhamを活用したKYA機能を12月28日より開始',
+      en: 'x402 Inc. to Launch KYA Using Arkham Data on December 28 for x402 Seller Probe, a Payment Analysis Service for x402 APIs',
+      zh: 'x402 Inc. 于12月28日在 x402 API 支付分析服务“x402 Seller Probe”中推出基于 Arkham 数据的 KYA 功能',
+    },
+    date: '2026-12-28',
+  },
+  {
     href: 'https://prtimes.jp/main/html/rd/p/000000011.000188987.html',
     image: '/news/lightning.jpg',
     tag: { ja: 'プレスリリース', en: 'Press release', zh: '新闻稿' },
