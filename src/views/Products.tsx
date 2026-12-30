@@ -185,9 +185,9 @@ const MAIN_PRODUCTS: Product[] = [
     name: 'x402 Seller Probe',
     badge: '',
     desc: {
-      ja: 'x402 の seller から、使い方どおりに毎週買い、届いたものを公開する。代金の入金先（payTo）も、制裁リストと Arkham のデータで調べる。稼働中。',
-      en: 'Buys from x402 sellers every week, the way their docs say, and publishes what came back. It also looks into the address each seller is paid at (payTo), using sanctions lists and Arkham data. Live.',
-      zh: '每周按照说明从 x402 的 seller 购买，并公开收到的内容。同时利用制裁名单和 Arkham 数据调查每个 seller 的收款地址（payTo）。运行中。',
+      ja: 'x402 の seller から、使い方どおりに毎週買い、届いたものを公開する。代金の入金先（payTo）を制裁リストと照合し、アドレスとArkhamのページへのリンクを公開する。稼働中。',
+      en: 'Buys from x402 sellers every week, the way their docs say, and publishes what came back. It also checks the address each seller is paid at (payTo) against sanctions lists, and publishes the address with a link to its Arkham page. Live.',
+      zh: '每周按照说明从 x402 的 seller 购买，并公开收到的内容。同时将每个 seller 的收款地址（payTo）与制裁名单核对，并公开该地址及其 Arkham 页面链接。运行中。',
     },
     links: [{ label: 'Site', href: 'https://probe.x402jp.com/' }, { label: 'MCP', href: 'https://probe.x402jp.com/mcp' }],
   },
