@@ -4,7 +4,7 @@ import { SectionEyebrow } from '../primitives'
 import { useLang, type Lang, type Localized } from '../i18n'
 
 /* This week's numbers (all run dates UTC). Shares in the purchase card are
-   within the 80 endpoints we bought from, not the whole market. */
+   within the endpoints we bought from, not the whole market. */
 
 type Row = { label: Localized; value: string; sub?: string }
 type Card = {
@@ -44,7 +44,7 @@ const CARDS: Card[] = [
 ]
 
 // Purchase results. Rows follow Seller Probe criteria v3; counts come from
-// https://probe.x402jp.com/data/curated.json (runs[]). The Dec 14 run is built in;
+// https://probe.x402jp.com/data/curated.json (runs[]). The Dec 28 run is built in;
 // after each weekly purchase the page reads the newest run from that file.
 type Counts = Record<string, number>
 type Run = { date: string; endpoints: number; counts: Counts }
@@ -58,8 +58,8 @@ const ROWS: { code: string; keys: string[]; label: Localized; tone: string }[] =
   { code: 'A1–A3', keys: ['A1', 'A2', 'A3'], label: { ja: '決済の前に止めた', en: 'Stopped before paying', zh: '付款前停止' }, tone: 'bg-fg/10' },
   { code: '—', keys: ['not_measured'], label: { ja: '未測定（Probe 側で購入を試せていない）', en: 'Not measured (the Probe could not try the purchase)', zh: '未测量（Probe 未能尝试购买）' }, tone: 'bg-zinc-500' },
 ]
-// Built-in run (Dec 14): 31 providers, 43 settled, about 0.49 USDC paid
-const BASE_RUN: Run = { date: '2026-12-14', endpoints: 80, counts: { A1: 11, A2: 3, A3: 0, B1: 0, B2: 3, B3: 7, B4: 0, C1: 0, C2: 5, C3: 34, C4: 4, not_measured: 13 } }
+// Built-in run (Dec 28): 29 providers, 59 settled, about 0.64 USDC paid
+const BASE_RUN: Run = { date: '2026-12-28', endpoints: 73, counts: { A1: 0, A2: 2, A3: 2, B1: 0, B2: 3, B3: 5, B4: 0, C1: 0, C2: 6, C3: 47, C4: 6, not_measured: 2 } }
 const CURATED = 'https://probe.x402jp.com/data/curated.json'
 
 function useLatestRun(): Run {
@@ -91,40 +91,40 @@ const UNPAYABLE = '18,452'
 
 const COPY: Record<Lang, { lead: string; unpayable: string; tag: string; asOf: string; buyDate: string; buyBig: string; buyScope: string; buyScopeN: (n: number) => string; paid: string; paidValue: string }> = {
   ja: {
-    lead: 'x402 市場の多くの API は、まだ正しく決済できる状態にありません。x402 Seller Probe は、実際の USDC で毎週テスト購入してデータが届くかを確かめ、代金の入金先を Arkham のデータで分析（KYA）します。信頼性の高い x402 市場づくりを支援します。',
+    lead: 'x402 市場の多くの API は、まだ正しく決済できる状態にありません。x402 Seller Probe は、実際の USDC で毎週テスト購入してデータが届くかを確かめ、代金の入金先のアドレスとArkhamのページへのリンクを公開（KYA）します。信頼性の高い x402 市場づくりを支援します。',
     unpayable: '払える 402 を返さなかったホスト',
     tag: '今週の数字',
     asOf: '実行日はいずれも UTC',
     buyDate: '購入による測定・',
     buyBig: '説明どおり届いた（C3）',
-    buyScope: '31事業者の 80 エンドポイント中。市場全体の割合ではありません',
+    buyScope: '29事業者の 73 エンドポイント中。市場全体の割合ではありません',
     buyScopeN: (n) => `${n} エンドポイント中。市場全体の割合ではありません`,
-    paid: '決済が確定した 43 件の支払い合計',
-    paidValue: '約 0.49 USDC',
+    paid: '決済が確定した 59 件の支払い合計',
+    paidValue: '約 0.64 USDC',
   },
   en: {
-    lead: 'Many APIs in the x402 market still can’t be paid for correctly. Every week, x402 Seller Probe makes test purchases in real USDC to check that data arrives, and uses Arkham data to analyze who receives the money (KYA). This helps build a trustworthy x402 market.',
+    lead: 'Many APIs in the x402 market still can’t be paid for correctly. Every week, x402 Seller Probe makes test purchases in real USDC to check that data arrives, and publishes each seller’s receiving address with a link to its Arkham page (KYA). This helps build a trustworthy x402 market.',
     unpayable: 'Hosts not returning a payable 402',
     tag: 'This week',
     asOf: 'All run dates are UTC',
     buyDate: 'Purchase check · ',
     buyBig: 'Delivered as described (C3)',
-    buyScope: 'Of 80 endpoints from 31 providers, not a market-wide rate',
+    buyScope: 'Of 73 endpoints from 29 providers, not a market-wide rate',
     buyScopeN: (n) => `Of ${n} endpoints, not a market-wide rate`,
-    paid: 'Total paid across 43 settled payments',
-    paidValue: '≈ 0.49 USDC',
+    paid: 'Total paid across 59 settled payments',
+    paidValue: '≈ 0.64 USDC',
   },
   zh: {
-    lead: 'x402 市场中的许多 API 仍无法被正确支付。x402 Seller Probe 每周使用真实 USDC 进行测试购买，确认数据是否送达，并利用 Arkham 数据分析收款方（KYA），助力构建高可信度的 x402 市场。',
+    lead: 'x402 市场中的许多 API 仍无法被正确支付。x402 Seller Probe 每周使用真实 USDC 进行测试购买，确认数据是否送达，并公开收款地址及其 Arkham 页面链接（KYA），助力构建高可信度的 x402 市场。',
     unpayable: '未返回可支付 402 的主机',
     tag: '本周数据',
     asOf: '运行日期均为 UTC',
     buyDate: '购买测量・',
     buyBig: '按说明交付（C3）',
-    buyScope: '31 家提供方的 80 个端点中，并非全市场比例',
+    buyScope: '29 家提供方的 73 个端点中，并非全市场比例',
     buyScopeN: (n) => `${n} 个端点中，并非全市场比例`,
-    paid: '43 笔已确认支付的合计金额',
-    paidValue: '约 0.49 USDC',
+    paid: '59 笔已确认支付的合计金额',
+    paidValue: '约 0.64 USDC',
   },
 }
 

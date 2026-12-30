@@ -381,7 +381,6 @@ const LOGO = {
   Polygon: '/logos/stack/polygon.png',
   JPYC: '/logos/stack/jpyc.png',
   Exa: '/logos/stack/exa.png',
-  Arkham: '/logos/stack/arkham.png',
   Nansen: '/logos/stack/nansen.png',
   CoinGecko: '/logos/stack/coingecko.png',
   Avalanche: '/logos/stack/avalanche.svg',
@@ -396,7 +395,7 @@ type Tech = keyof typeof LOGO
 
 // What each product runs on / pays with, as stated in our product pages and notes
 const TECH: Record<string, Tech[]> = {
-  probe: ['Base', 'Solana', 'USDC', 'Arkham'],
+  probe: ['Base', 'Solana', 'USDC'],
   mcp: ['Claude.ai', 'Muse', 'Phantom', 'Rabby', 'Crossmint', 'Base', 'Solana', 'Polygon', 'Avalanche', 'Kaia', 'Lightning', 'USDC', 'JPYC'],
   aaMain: ['Claude', 'Nansen', 'CoinGecko', 'Circle Wallets', 'Base', 'Solana', 'USDC'],
   security: ['Claude', 'Claude Code', 'ChatGPT', 'Codex', 'Cursor', 'VS Code'],
@@ -451,7 +450,7 @@ const MAIN: Main[] = [
     key: 'probe',
     name: 'x402 Seller Probe',
     image: '/products/seller-probe.webp',
-    line: { ja: '毎週テスト購入し、Arkhamで入金先も調べる決済分析', en: 'Payment analysis: weekly test purchases, plus Arkham data on who gets paid', zh: '支付分析：每周测试购买，并用 Arkham 数据分析收款方' },
+    line: { ja: '毎週テスト購入し、代金の入金先も確認できる決済分析', en: 'Payment analysis: weekly test purchases, plus who gets paid', zh: '支付分析：每周测试购买，并可查看收款地址' },
     status: { ja: '稼働中', en: 'Live', zh: '运行中' },
     href: 'https://probe.x402jp.com/',
     cta: SITE,
