@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import { motion } from 'motion/react'
+import { CoverFlow } from '../components/CoverFlow'
 import { ArrowUpRight } from 'lucide-react'
 import { SectionEyebrow } from '../primitives'
 import { useLang, type Lang, type Localized } from '../i18n'
@@ -151,7 +153,6 @@ const NEWS: NewsItem[] = [
 ]
 
 const MAX_ITEMS = 30
-const IMAGE_ITEMS = 5 // lead + 4 with thumbnails; the rest are text only
 const ease = [0.22, 1, 0.36, 1] as const
 
 function Tag({ label }: { label: string }) {
@@ -175,10 +176,10 @@ function formatDate(date: string, lang: Lang) {
 
 export function News() {
   const { lang } = useLang()
-  const [lead, ...others] = NEWS.slice(0, MAX_ITEMS)
-  const rest = others.slice(0, IMAGE_ITEMS - 1)
-  const textOnly = others.slice(IMAGE_ITEMS - 1)
-  if (!lead) return null
+  const items = NEWS.slice(0, MAX_ITEMS)
+  const [i, setI] = useState(0)
+  const cur = items[i]
+  if (!cur) return null
   return (
     <section id="updates" className="relative z-10 max-w-6xl mx-auto px-6 py-14 md:py-20">
       <motion.div
@@ -190,89 +191,34 @@ export function News() {
         <SectionEyebrow label="Update" tag={({ ja: '最新情報', en: 'Latest', zh: '最新动态' } satisfies Localized)[lang]} heading />
       </motion.div>
 
-      <div className="mt-10 grid gap-10 lg:grid-cols-[1.3fr_1fr]">
-        {/* Lead article */}
-        <motion.a
-          href={lead.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, ease }}
-          className="group block"
-        >
-          <div className="overflow-hidden rounded-xl border border-fg/10">
-            <img
-              src={lead.image}
-              alt=""
-              className="block w-full h-auto transition-transform duration-500 group-hover:scale-[1.02]"
-            />
-          </div>
-          <div className="mt-5">
-            <Tag label={lead.tag[lang]} />
-          </div>
-          <h3 className="mt-4 border-l-2 border-gold pl-4 text-xl md:text-2xl font-semibold leading-[1.5] text-fg group-hover:text-gold transition-colors">
-            {lead.title[lang]}
-          </h3>
-          {lead.date && <p className="mt-3 text-xs text-fg/45">{formatDate(lead.date, lang)}</p>}
-          {lead.summary && (
-            <p className="mt-4 text-sm text-fg/60 leading-[1.8]">{lead.summary[lang]}</p>
+      <div className="mt-10">
+        <CoverFlow
+          items={items}
+          keyOf={(n) => n.href}
+          maxWidth={640}
+          fit={0.82}
+          label="Update"
+          onChange={setI}
+          render={(n) => (
+            <a href={n.href} target="_blank" rel="noopener noreferrer" className="group block overflow-hidden rounded-xl border border-fg/10 bg-bg">
+              <img src={n.image} alt="" className="block aspect-[16/9] w-full object-cover" />
+            </a>
           )}
-          <span className="mt-4 inline-flex items-center gap-1 text-xs text-fg/50 group-hover:text-gold transition-colors">
-            {lead.source ?? 'PR TIMES'}
+        />
+      </div>
+
+      {/* Caption for the article in front */}
+      <a href={cur.href} target="_blank" rel="noopener noreferrer" className="group mx-auto mt-8 block max-w-3xl text-center">
+        <Tag label={cur.tag[lang]} />
+        <h3 className="mt-4 text-lg md:text-2xl font-semibold leading-[1.5] text-fg group-hover:text-gold transition-colors">{cur.title[lang]}</h3>
+        <p className="mt-3 text-xs text-fg/45">
+          {cur.date && formatDate(cur.date, lang)}
+          <span className="ml-3 inline-flex items-center gap-1 text-fg/50 group-hover:text-gold transition-colors">
+            {cur.source ?? 'PR TIMES'}
             <ArrowUpRight className="w-3 h-3" />
           </span>
-        </motion.a>
-
-        {/* Other articles */}
-        <div className="flex flex-col divide-y divide-fg/10">
-          {rest.map((n, i) => (
-            <motion.a
-              key={n.href}
-              href={n.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, ease, delay: i * 0.06 }}
-              className="group grid grid-cols-[88px_1fr] sm:grid-cols-[96px_1fr] gap-3 py-2.5 first:pt-0"
-            >
-              <div className="self-start overflow-hidden rounded-lg border border-fg/10">
-                <img
-                  src={n.image}
-                  alt=""
-                  className="aspect-[3/2] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                />
-              </div>
-              <div>
-                <p className="border-l-2 border-gold/70 pl-3 text-[13px] font-semibold leading-[1.55] text-fg line-clamp-2 group-hover:text-gold transition-colors">
-                  {n.title[lang]}
-                </p>
-                {n.date && <p className="mt-1 pl-3 text-[11px] text-fg/45">{formatDate(n.date, lang)}</p>}
-              </div>
-            </motion.a>
-          ))}
-          {textOnly.map((n) => (
-            <a
-              key={n.href}
-              href={n.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-start gap-2 py-2.5"
-            >
-              <span className="flex-1">
-                {n.date && <span className="block text-[11px] text-fg/45">{formatDate(n.date, lang)}</span>}
-                <span title={n.title[lang]} className="mt-0.5 block text-[13px] text-fg/80 leading-[1.6] line-clamp-1 group-hover:text-gold transition-colors">
-                  {n.title[lang]}
-                </span>
-              </span>
-              <ArrowUpRight className="mt-1 w-3 h-3 shrink-0 text-fg/35 group-hover:text-gold transition-colors" />
-            </a>
-          ))}
-        </div>
-      </div>
+        </p>
+      </a>
     </section>
   )
 }

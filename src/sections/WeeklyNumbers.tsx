@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'motion/react'
 import { SectionEyebrow } from '../primitives'
+import { CountUp } from '../components/CountUp'
 import { useLang, type Lang, type Localized } from '../i18n'
 
 /* This week's numbers (all run dates UTC). Shares in the purchase card are
@@ -158,18 +159,18 @@ export function WeeklyNumbers() {
         {CARDS.map((c, i) => (
           <motion.div
             key={c.source}
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 36 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, ease, delay: i * 0.08 }}
+            viewport={{ once: true, amount: 0.5 }}
+            transition={{ duration: 0.9, ease, delay: i * 0.15 }}
           >
-            <p className="text-4xl sm:text-5xl md:text-7xl font-semibold tracking-tight text-fg tabular-nums">{c.big}</p>
+            <p className="text-4xl sm:text-5xl md:text-7xl font-semibold tracking-tight text-fg tabular-nums"><CountUp value={c.big} delay={i * 150} /></p>
             <p className="mt-3 text-sm md:text-base text-fg/70">{c.bigLabel[lang]}</p>
             <p className="mt-1 text-[11px] text-fg/45">{c.source}・{c.date[lang]}</p>
           </motion.div>
         ))}
-        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease, delay: 0.16 }}>
-          <p className="text-4xl sm:text-5xl md:text-7xl font-semibold tracking-tight text-[#F2545B] tabular-nums">{UNPAYABLE}</p>
+        <motion.div initial={{ opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.5 }} transition={{ duration: 0.9, ease, delay: 0.3 }}>
+          <p className="text-4xl sm:text-5xl md:text-7xl font-semibold tracking-tight text-[#F2545B] tabular-nums"><CountUp value={UNPAYABLE} delay={300} /></p>
           <p className="mt-3 text-sm md:text-base text-[#F2545B]/90">{t.unpayable}</p>
           <p className="mt-1 text-[11px] text-fg/45">Seller Probe・{CARDS[1].date[lang]}</p>
         </motion.div>
@@ -177,26 +178,26 @@ export function WeeklyNumbers() {
 
       {/* Details */}
       <div className="mt-14 grid gap-10 border-t border-fg/10 pt-10 lg:grid-cols-3">
-        {CARDS.map((c) => (
-          <div key={c.source} className="flex flex-col">
+        {CARDS.map((c, k) => (
+          <motion.div key={c.source} className="flex flex-col" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.7, ease, delay: k * 0.12 }}>
             <Head source={c.source} date={c.date[lang]} />
             <dl className="mt-4 divide-y divide-fg/10 border-t border-fg/10">
               {[{ label: c.bigLabel, value: c.big }, ...c.rows].map((r) => (
                 <div key={r.label.en} className="flex items-baseline justify-between gap-3 py-2.5">
                   <dt className="text-[13px] text-fg/60">{r.label[lang]}</dt>
                   <dd className="text-sm font-medium text-fg tabular-nums">
-                    {r.value}
+                    <CountUp value={r.value} duration={1100} />
                     {'sub' in r && r.sub && <span className="ml-1.5 text-[11px] font-normal text-fg/45">{r.sub}</span>}
                   </dd>
                 </div>
               ))}
             </dl>
             {c.note && <p className="mt-3 text-[11px] leading-[1.6] text-fg/45">{c.note[lang]}</p>}
-          </div>
+          </motion.div>
         ))}
 
         {/* Purchase check */}
-        <div className="flex flex-col">
+        <motion.div className="flex flex-col" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.7, ease, delay: 0.24 }}>
           <Head source="Seller Probe" date={t.buyDate + runDate(run.date, lang)} />
           <div className="mt-4 flex h-2 overflow-hidden rounded-full bg-fg/5" aria-hidden="true">
             {rows.filter((b) => b.n > 0).map((b) => (
@@ -211,18 +212,18 @@ export function WeeklyNumbers() {
                   <span className="font-mono text-[10px] text-fg/40">{b.code}</span>
                   {b.label[lang]}
                 </dt>
-                <dd className="text-[13px] font-medium text-fg tabular-nums">{b.n}</dd>
+                <dd className="text-[13px] font-medium text-fg tabular-nums"><CountUp value={b.n} duration={900} /></dd>
               </div>
             ))}
             {base && (
               <div className="flex items-baseline justify-between gap-3 py-1.5">
                 <dt className="text-[12px] text-fg/60">{t.paid}</dt>
-                <dd className="text-[13px] font-medium text-fg tabular-nums">{t.paidValue}</dd>
+                <dd className="text-[13px] font-medium text-fg tabular-nums"><CountUp value={t.paidValue} duration={1100} /></dd>
               </div>
             )}
           </dl>
           <p className="mt-3 text-[11px] leading-[1.6] text-fg/45">{base ? t.buyScope : t.buyScopeN(run.endpoints)}</p>
-        </div>
+        </motion.div>
       </div>
     </div>
   )
