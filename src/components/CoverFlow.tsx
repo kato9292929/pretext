@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
 
-/* Cover Flow: the active card faces front at full size; the others turn
-   away to each side and overlap, with a soft reflection underneath.
-   Arrows, a click on a side card, swipe and the arrow keys move it.
-   A side card's links do nothing until it is brought to the front. */
+/* Cover Flow, after agentpay.x402jp.com: one card faces front, its two
+   neighbours turn away to each side, and the row loops around. Drag (or
+   swipe, or scroll sideways on a trackpad) moves the cards with the pointer
+   and lets go onto the nearest card; a click on a side card brings it to the
+   front, and the arrow keys work when the row has focus. No buttons. A side
+   card's links do nothing until it is in front. */
 
 type Props<T> = {
   items: T[]
@@ -19,21 +20,23 @@ type Props<T> = {
   onChange?: (index: number) => void
 }
 
-export function CoverFlow<T>({ items, render, keyOf, maxWidth = 560, fit = 0.8, start = 0, label, onChange }: Props<T>) {
-  const [index, setIndex] = useState(Math.min(start, items.length - 1))
+const mod = (a: number, n: number) => ((a % n) + n) % n
+
+export function CoverFlow<T>({ items, render, keyOf, maxWidth = 560, fit = 0.68, start = 0, label, onChange }: Props<T>) {
+  const n = items.length
+  const [pos, setPos] = useState(Math.min(start, n - 1)) // fractional while dragging
+  const [dragging, setDragging] = useState(false)
   const wrap = useRef<HTMLDivElement>(null)
   const cards = useRef<(HTMLDivElement | null)[]>([])
   const [w, setW] = useState(maxWidth)
   const [h, setH] = useState<number | null>(null)
+  const active = mod(Math.round(pos), n)
 
-  const go = useCallback(
-    (i: number) => {
-      const n = Math.max(0, Math.min(items.length - 1, i))
-      setIndex(n)
-      onChange?.(n)
-    },
-    [items.length, onChange],
-  )
+  useEffect(() => {
+    onChange?.(active)
+  }, [active, onChange])
+
+  const snap = useCallback((p: number) => setPos(Math.round(p)), [])
 
   // Card width follows the container; heights are measured once natural, then equalised.
   useLayoutEffect(() => {
@@ -55,50 +58,83 @@ export function CoverFlow<T>({ items, render, keyOf, maxWidth = 560, fit = 0.8, 
     if (tallest > 0) setH(tallest)
   }, [h, w, items])
 
-  // Swipe
-  const startX = useRef<number | null>(null)
+  // Drag with the pointer
+  const drag = useRef<{ x: number; from: number; moved: boolean } | null>(null)
+  const unit = w * 0.97 // one card's travel
   const onPointerDown = (e: React.PointerEvent) => {
-    startX.current = e.clientX
+    if (e.button !== 0) return
+    drag.current = { x: e.clientX, from: pos, moved: false }
   }
-  const onPointerUp = (e: React.PointerEvent) => {
-    if (startX.current === null) return
-    const dx = e.clientX - startX.current
-    startX.current = null
-    if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1))
+  const onPointerMove = (e: React.PointerEvent) => {
+    const d = drag.current
+    if (!d) return
+    const dx = e.clientX - d.x
+    if (!d.moved && Math.abs(dx) > 6) {
+      d.moved = true
+      setDragging(true)
+      ;(e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId)
+    }
+    if (d.moved) setPos(d.from - dx / unit)
+  }
+  const endDrag = () => {
+    const d = drag.current
+    drag.current = null
+    if (d?.moved) {
+      setDragging(false)
+      setPos((p) => Math.round(p))
+      // swallow the click that follows a drag
+      const stop = (ev: Event) => {
+        ev.preventDefault()
+        ev.stopPropagation()
+      }
+      window.addEventListener('click', stop, { capture: true, once: true })
+      setTimeout(() => window.removeEventListener('click', stop, { capture: true }), 0)
+    }
   }
 
-  useEffect(() => {
-    if (index > items.length - 1) go(items.length - 1)
-  }, [items.length, index, go])
-
-  const step = w * 0.62 // centre to first side card
-  const stack = Math.min(w * 0.2, 110) // between side cards further out
+  // Sideways trackpad scroll
+  const wheelEnd = useRef<ReturnType<typeof setTimeout>>()
+  const onWheel = (e: React.WheelEvent) => {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return
+    setDragging(true)
+    setPos((p) => p + e.deltaX / unit)
+    clearTimeout(wheelEnd.current)
+    wheelEnd.current = setTimeout(() => {
+      setDragging(false)
+      setPos((p) => Math.round(p))
+    }, 140)
+  }
 
   return (
     <div
-      role="region"
+      role="group"
       aria-roledescription="carousel"
       aria-label={label}
       tabIndex={0}
       onKeyDown={(e) => {
-        if (e.key === 'ArrowLeft') go(index - 1)
-        if (e.key === 'ArrowRight') go(index + 1)
+        if (e.key === 'ArrowLeft') snap(pos - 1)
+        if (e.key === 'ArrowRight') snap(pos + 1)
       }}
       className="outline-none"
     >
       <div
         ref={wrap}
         onPointerDown={onPointerDown}
-        onPointerUp={onPointerUp}
-        className="relative w-full select-none"
-        style={{ height: (h ?? 0) + 24, perspective: '1600px', touchAction: 'pan-y' }}
+        onPointerMove={onPointerMove}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        onWheel={onWheel}
+        onDragStart={(e) => e.preventDefault()}
+        className={`relative w-full select-none overflow-hidden ${dragging ? 'cursor-grabbing' : 'cursor-grab'}`}
+        style={{ height: (h ?? 0) + 28, perspective: '1100px', touchAction: 'pan-y' }}
       >
         {items.map((item, i) => {
-          const d = i - index
+          // shortest way round the loop
+          let d = mod(i - pos, n)
+          if (d > n / 2) d -= n
           const a = Math.abs(d)
-          const sign = Math.sign(d)
-          const x = d === 0 ? 0 : sign * (step + (a - 1) * stack)
-          const active = d === 0
+          const near = Math.min(a, 1)
+          const isActive = i === active
           return (
             <div
               key={keyOf(item)}
@@ -106,54 +142,34 @@ export function CoverFlow<T>({ items, render, keyOf, maxWidth = 560, fit = 0.8, 
                 cards.current[i] = el
               }}
               onClickCapture={(e) => {
-                if (!active) {
+                if (!isActive) {
                   e.preventDefault()
                   e.stopPropagation()
-                  go(i)
+                  snap(pos + d)
                 }
               }}
-              aria-hidden={!active}
-              className={`absolute left-1/2 top-0 transition-[transform,opacity,filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${active ? '' : 'cursor-pointer'}`}
+              aria-hidden={!isActive}
+              className={`absolute left-1/2 top-3 ${dragging ? '' : 'transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]'}`}
               style={{
                 width: w,
                 height: h ?? undefined,
-                transform: `translateX(-50%) translateX(${x}px) rotateY(${active ? 0 : -sign * 48}deg) scale(${active ? 1 : 0.84})`,
-                transformOrigin: 'center center',
-                zIndex: 100 - a,
-                opacity: a > 3 ? 0 : 1,
-                filter: active ? 'none' : 'brightness(0.6)',
-                pointerEvents: a > 3 ? 'none' : 'auto',
-                WebkitBoxReflect: 'below 6px linear-gradient(transparent 82%, rgba(255,255,255,0.14))',
+                marginLeft: -w / 2,
+                transform: `translateX(${d * 97}%) translateZ(${-150 * a}px) rotateY(${-48 * Math.sign(d) * near}deg)`,
+                transformStyle: 'preserve-3d',
+                zIndex: 10 - Math.round(a * 4),
+                opacity: a > 1.6 ? 0 : 1,
+                visibility: a > 1.6 ? 'hidden' : 'visible',
               }}
             >
-              <div className="h-full overflow-hidden rounded-2xl bg-bg [&>*]:h-full">{render(item, active)}</div>
+              <div
+                className="h-full overflow-hidden rounded-2xl bg-bg [&>*]:h-full"
+                style={{ filter: `brightness(${1 - 0.4 * near})`, transition: dragging ? 'none' : 'filter 500ms' }}
+              >
+                {render(item, isActive)}
+              </div>
             </div>
           )
         })}
-      </div>
-
-      <div className="mt-6 flex items-center justify-center gap-4">
-        <button
-          type="button"
-          aria-label="Previous"
-          onClick={() => go(index - 1)}
-          disabled={index === 0}
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-fg/20 text-fg/80 transition-colors hover:bg-fg/5 disabled:opacity-30"
-        >
-          <ArrowLeft className="h-4 w-4" />
-        </button>
-        <span className="min-w-[3.5rem] text-center font-mono text-xs text-fg/45 tabular-nums">
-          {index + 1} / {items.length}
-        </span>
-        <button
-          type="button"
-          aria-label="Next"
-          onClick={() => go(index + 1)}
-          disabled={index === items.length - 1}
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-fg/20 text-fg/80 transition-colors hover:bg-fg/5 disabled:opacity-30"
-        >
-          <ArrowRight className="h-4 w-4" />
-        </button>
       </div>
     </div>
   )
