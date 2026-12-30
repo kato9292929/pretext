@@ -4,11 +4,11 @@
 
 x402 Inc. is an independent company. It is not the operator of the x402 protocol. The protocol itself is documented at https://x402.org.
 
-Last updated: 2026-12-29
+Last updated: 2026-12-30
 
 ## Main products
 
-- [x402 Seller Probe](https://probe.x402jp.com/): Seller due diligence for x402. x402 settles payment before the data comes back, and there is no refund. Seller Probe buys from x402 sellers every week, the way their docs say, and publishes what came back. It also looks into the address each seller is paid at (payTo), using sanctions lists and Arkham data. Status: live.
+- [x402 Seller Probe](https://probe.x402jp.com/): Seller due diligence for x402. x402 settles payment before the data comes back, and there is no refund. Seller Probe buys from x402 sellers every week, the way their docs say, and publishes what came back. It also checks the address each seller is paid at (payTo) against sanctions lists, and publishes the address with a link to its Arkham page. Status: live.
   - MCP server: https://probe.x402jp.com/mcp
   - REST: `GET https://probe.x402jp.com/api/v1/check?url={endpoint URL}&method={HTTP method}`
   - Purchase results: https://probe.x402jp.com/purchases
