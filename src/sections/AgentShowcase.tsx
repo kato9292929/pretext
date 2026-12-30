@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { ArrowUpRight, Check } from 'lucide-react'
 import { useLang, type Lang, type Localized } from '../i18n'
 
@@ -69,13 +69,39 @@ const SLIDES: Slide[] = [
   },
 ]
 
-function useSlides() {
+/* The slide follows the scroll: Agentic Commerce while the showcase comes
+   into view, x402 once it is about 40% of the way past the middle of the screen. */
+function useSlides(track: React.RefObject<HTMLDivElement>, scroll: boolean) {
   const [i, setI] = useState(0)
   useEffect(() => {
+    if (scroll) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const t = setInterval(() => setI((n) => (n + 1) % SLIDES.length), 5200)
     return () => clearInterval(t)
-  }, [])
+  }, [scroll])
+  useEffect(() => {
+    const el = track.current
+    if (!scroll || !el) return
+    let raf = 0
+    const update = () => {
+      raf = 0
+      const r = el.getBoundingClientRect()
+      const vh = window.innerHeight
+      const p = (vh * 0.5 - r.top) / Math.max(1, r.height)
+      setI(p < 0.4 ? 0 : 1)
+    }
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      if (raf) cancelAnimationFrame(raf)
+    }
+  }, [track, scroll])
   return { i, setI }
 }
 
@@ -240,19 +266,27 @@ function PayMcpNote({ lang }: { lang: Lang }) {
 }
 
 /* showPayMcp: add the Payments MCP note under the x402 callouts (home page) */
-export function AgentShowcase({ showPayMcp = false }: { showPayMcp?: boolean }) {
+export function AgentShowcase({ showPayMcp = false, scroll = false }: { showPayMcp?: boolean; scroll?: boolean }) {
   const { lang } = useLang()
   const t = COPY[lang]
-  const slides = useSlides()
+  const track = useRef<HTMLDivElement>(null)
+  const slides = useSlides(track, scroll)
   const rail = SLIDES[slides.i].rail
   return (
-    <div className="relative">
+    <div ref={track} className="relative">
+      <div>
+      {/* Scroll-linked title: Agentic Commerce, then × x402 */}
+      {scroll && <p aria-hidden="true" className="mb-8 text-center text-2xl md:text-4xl font-semibold tracking-tight text-fg">
+        <span className={`transition-opacity duration-700 ${rail === 'x402' ? 'opacity-50' : 'opacity-100'}`}>Agentic Commerce</span>
+        <span className={`ml-3 inline-block transition-all duration-700 ${rail === 'x402' ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'}`}>× x402</span>
+      </p>}
       <div className="relative max-w-6xl mx-auto px-6 grid gap-10 lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:gap-12">
         <Callouts side="left" label={t.sideLeft} items={t.callouts.slice(0, 2)} active={rail === 'Link'} />
         <div className="order-first w-full max-w-[290px] mx-auto lg:order-none lg:w-[280px]">
           <Phone lang={lang} {...slides} />
         </div>
         <Callouts side="right" label={t.sideRight} items={t.callouts.slice(2, 4)} active={rail === 'x402'} extra={showPayMcp ? <PayMcpNote lang={lang} /> : undefined} />
+      </div>
       </div>
     </div>
   )

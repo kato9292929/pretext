@@ -1,4 +1,5 @@
 import { motion } from 'motion/react'
+import { CoverFlow } from '../components/CoverFlow'
 import { ArrowUpRight } from 'lucide-react'
 import { SectionEyebrow } from '../primitives'
 import { useLang, type Lang, type Localized } from '../i18n'
@@ -544,10 +545,8 @@ export function Featured() {
       </motion.div>
 
       {/* Main products */}
-      <div className="mt-10 grid gap-5 sm:grid-cols-2">
-        {MAIN.map((m, k) => (
-          <MainCard key={m.name} m={m} lang={lang} k={k} />
-        ))}
+      <div className="mt-10">
+        <CoverFlow items={MAIN} keyOf={(m) => m.name} maxWidth={500} start={1} label="Products" render={(m) => <MainCard m={m} lang={lang} k={0} />} />
       </div>
 
     </section>
@@ -572,13 +571,17 @@ export function PoC() {
 
         <DiagramProvider className="mt-8">
           {/* PoC products: cards, three on top and two below */}
-          <div className="grid gap-4 sm:grid-cols-2">
-            {POC_PRODUCTS.map(({ key, group }) => {
+          <CoverFlow
+            items={POC_PRODUCTS}
+            keyOf={(x) => x.key}
+            maxWidth={420}
+            start={1}
+            label="PoC"
+            render={({ key, group }) => {
               const p = byKey[key]
               const href = p.live ?? p.links[0]?.href
               return (
                 <a
-                  key={key}
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -597,8 +600,8 @@ export function PoC() {
                   )}
                 </a>
               )
-            })}
-          </div>
+            }}
+          />
 
           <div className="mt-10 grid gap-8 lg:grid-cols-3 lg:gap-5">
             {POCS.map((g) => (

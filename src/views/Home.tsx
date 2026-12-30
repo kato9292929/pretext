@@ -14,7 +14,7 @@ export function Home() {
       <Hero />
       <section className="relative z-10 overflow-hidden pt-16 md:pt-24">
         <AgenticIntro />
-        <AgentShowcase showPayMcp />
+        <AgentShowcase showPayMcp scroll />
       </section>
       <Featured />
       <section className="relative z-10 overflow-hidden pb-16 md:pb-24">
