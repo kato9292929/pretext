@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 
 /* Cover Flow, after agentpay.x402jp.com: one card faces front, its two
-   neighbours turn away to each side, and the row loops around. Drag (or
-   swipe, or scroll sideways on a trackpad) moves the cards with the pointer
-   and lets go onto the nearest card; a click on a side card brings it to the
-   front, and the arrow keys work when the row has focus. No buttons. A side
-   card's links do nothing until it is in front. */
+   neighbours turn away to each side, and the row loops around. It moves on
+   by itself every few seconds while it is on screen; drag, swipe or sideways
+   trackpad scroll also moves it and lets go onto the nearest card. A click on
+   a side card brings it to the front, and the arrow keys work when the row
+   has focus. No buttons. A side card's links do nothing until it is in front. */
 
 type Props<T> = {
   items: T[]
@@ -18,11 +18,13 @@ type Props<T> = {
   start?: number
   label?: string
   onChange?: (index: number) => void
+  /** Move to the next card on its own every this many ms (0 = off). */
+  autoplay?: number
 }
 
 const mod = (a: number, n: number) => ((a % n) + n) % n
 
-export function CoverFlow<T>({ items, render, keyOf, maxWidth = 560, fit = 0.68, start = 0, label, onChange }: Props<T>) {
+export function CoverFlow<T>({ items, render, keyOf, maxWidth = 560, fit = 0.68, start = 0, label, onChange, autoplay = 4500 }: Props<T>) {
   const n = items.length
   const [pos, setPos] = useState(Math.min(start, n - 1)) // fractional while dragging
   const [dragging, setDragging] = useState(false)
@@ -37,6 +39,29 @@ export function CoverFlow<T>({ items, render, keyOf, maxWidth = 560, fit = 0.68,
   }, [active, onChange])
 
   const snap = useCallback((p: number) => setPos(Math.round(p)), [])
+
+  // Moves on its own while on screen, so it works without touching it.
+  // Pauses while the pointer is over it, while dragging, and for a moment
+  // after someone moves it by hand.
+  const [hover, setHover] = useState(false)
+  const [seen, setSeen] = useState(false)
+  const lastTouch = useRef(0)
+  useEffect(() => {
+    const el = wrap.current
+    if (!el) return
+    const io = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), { threshold: 0.35 })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+  useEffect(() => {
+    if (!autoplay || n < 2 || !seen || hover || dragging) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const t = setInterval(() => {
+      if (document.hidden || Date.now() - lastTouch.current < autoplay) return
+      setPos((p) => Math.round(p) + 1)
+    }, autoplay)
+    return () => clearInterval(t)
+  }, [autoplay, n, seen, hover, dragging])
 
   // Card width follows the container; heights are measured once natural, then equalised.
   useLayoutEffect(() => {
@@ -63,6 +88,7 @@ export function CoverFlow<T>({ items, render, keyOf, maxWidth = 560, fit = 0.68,
   const unit = w * 0.97 // one card's travel
   const onPointerDown = (e: React.PointerEvent) => {
     if (e.button !== 0) return
+    lastTouch.current = Date.now()
     drag.current = { x: e.clientX, from: pos, moved: false }
   }
   const onPointerMove = (e: React.PointerEvent) => {
@@ -79,6 +105,7 @@ export function CoverFlow<T>({ items, render, keyOf, maxWidth = 560, fit = 0.68,
   const endDrag = () => {
     const d = drag.current
     drag.current = null
+    lastTouch.current = Date.now()
     if (d?.moved) {
       setDragging(false)
       setPos((p) => Math.round(p))
@@ -112,6 +139,7 @@ export function CoverFlow<T>({ items, render, keyOf, maxWidth = 560, fit = 0.68,
       aria-label={label}
       tabIndex={0}
       onKeyDown={(e) => {
+        lastTouch.current = Date.now()
         if (e.key === 'ArrowLeft') snap(pos - 1)
         if (e.key === 'ArrowRight') snap(pos + 1)
       }}
@@ -125,6 +153,8 @@ export function CoverFlow<T>({ items, render, keyOf, maxWidth = 560, fit = 0.68,
         onPointerCancel={endDrag}
         onWheel={onWheel}
         onDragStart={(e) => e.preventDefault()}
+        onPointerEnter={(e) => e.pointerType === 'mouse' && setHover(true)}
+        onPointerLeave={() => setHover(false)}
         className={`relative w-full select-none overflow-hidden ${dragging ? 'cursor-grabbing' : 'cursor-grab'}`}
         style={{ height: (h ?? 0) + 28, perspective: '1100px', touchAction: 'pan-y' }}
       >
@@ -142,6 +172,7 @@ export function CoverFlow<T>({ items, render, keyOf, maxWidth = 560, fit = 0.68,
                 cards.current[i] = el
               }}
               onClickCapture={(e) => {
+                lastTouch.current = Date.now()
                 if (!isActive) {
                   e.preventDefault()
                   e.stopPropagation()
