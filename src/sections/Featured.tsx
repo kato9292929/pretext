@@ -3,7 +3,6 @@ import { CoverFlow } from '../components/CoverFlow'
 import { ArrowUpRight } from 'lucide-react'
 import { SectionEyebrow } from '../primitives'
 import { useLang, type Lang, type Localized } from '../i18n'
-import { DNode, DiagramProvider } from '../components/Diagram'
 
 type ProductLink = { label: string; href: string }
 
@@ -290,23 +289,6 @@ const POCS: PocGroup[] = [
   },
 ]
 
-/* ── Agent Stack (formerly the Architecture section) ──────────────────────── */
-
-const COPY = {
-  ja: {
-    hint: '各実証にカーソルを合わせる（タップする）と詳細が表示されます',
-    pocs: '実証',
-  },
-  en: {
-    hint: 'Hover (or tap) a proof of concept to see its details',
-    pocs: 'Proofs of concept',
-  },
-  zh: {
-    hint: '将光标悬停（或点按）在各验证试点上即可查看详情',
-    pocs: '验证试点',
-  },
-}
-
 /* ── Detail cards ─────────────────────────────────────────────────────────── */
 
 
@@ -340,19 +322,6 @@ function LinkRow({ links, live, lang }: { links: ProductLink[]; live?: string; l
   )
 }
 
-
-function PocDetail({ poc, lang }: { poc: Poc; lang: Lang }) {
-  return (
-    <div className="p-5">
-      <span className="inline-flex rounded-full border border-gold/40 px-2 py-0.5 text-[11px] text-gold">
-        {lang === 'ja' ? poc.status : lang === 'zh' ? STATUS_ZH[poc.status] : STATUS_EN[poc.status]}
-      </span>
-      <h3 className="mt-3 text-base font-semibold text-fg">{poc.name[lang]}</h3>
-      <p className="mt-2 text-sm text-fg/65 leading-[1.7]">{poc.note[lang]}</p>
-      <LinkRow links={poc.links} lang={lang} />
-    </div>
-  )
-}
 
 /* ── Product map (lg+: positioned like the ecosystem map; below lg: stacked) ── */
 
@@ -556,7 +525,6 @@ export function Featured() {
 /* PoC: continuing proofs of concept, placed at the end of the home page */
 export function PoC() {
   const { lang } = useLang()
-  const t = COPY[lang]
   const byKey = Object.fromEntries(PRODUCTS.map((p) => [p.key, p])) as Record<Key, Product>
   return (
     <section id="poc" className="relative z-30 max-w-6xl mx-auto px-6 py-14 md:py-20">
@@ -569,7 +537,7 @@ export function PoC() {
         <SectionEyebrow label="PoC" heading />
       </motion.div>
 
-        <DiagramProvider className="mt-8">
+        <div className="mt-8">
           {/* PoC products: cards, three on top and two below */}
           <CoverFlow
             items={POC_PRODUCTS}
@@ -603,39 +571,34 @@ export function PoC() {
             }}
           />
 
-          <div className="mt-10 grid gap-8 lg:grid-cols-3 lg:gap-5">
-            {POCS.map((g) => (
-              <div key={g.title.ja}>
-                <p className="mb-3 text-center text-[11px] font-mono tracking-wider text-gold">{g.title[lang]}</p>
-                <div className="flex flex-col gap-2">
-                  {g.rows.map((poc) => (
-                    <DNode
-                      key={poc.id}
-                      id={poc.id}
-                      label={poc.name[lang]}
-                      align={g.align}
-                      dashed
-                      face={
-                        <span className="flex flex-col items-center gap-0.5">
-                          <span className="text-[13px] font-semibold text-fg">{poc.name[lang]}</span>
-                          <span className="text-[11px] leading-[1.45] text-fg/55">{poc.sub[lang]}</span>
-                          {TECH[poc.id] && (
-                            <span className="mt-1.5">
-                              <TechIcons items={TECH[poc.id]} names />
-                            </span>
-                          )}
-                        </span>
-                      }
-                      detail={<PocDetail poc={poc} lang={lang} />}
-                    />
-                  ))}
+          {/* Every other PoC, one card each */}
+          <div className="mt-12">
+            <CoverFlow
+              items={POCS.flatMap((g) => g.rows.map((poc) => ({ poc, group: g.title })))}
+              keyOf={(x) => x.poc.id}
+              maxWidth={420}
+              label="PoC"
+              render={({ poc, group }) => (
+                <div className="liquid-glass flex flex-col rounded-2xl border border-dashed border-fg/20 p-5 text-left">
+                  <span className="font-mono text-[11px] tracking-wider text-gold">{group[lang]}</span>
+                  <span className="mt-3 self-start rounded-full border border-fg/20 px-2 py-0.5 text-[11px] text-fg/60">
+                    {lang === 'ja' ? poc.status : lang === 'zh' ? STATUS_ZH[poc.status] : STATUS_EN[poc.status]}
+                  </span>
+                  <span className="mt-3 text-base font-semibold text-fg">{poc.name[lang]}</span>
+                  <span className="mt-1 text-xs leading-[1.6] text-fg/55">{poc.sub[lang]}</span>
+                  {TECH[poc.id] && (
+                    <span className="mt-4 [&>span]:justify-start">
+                      <TechIcons items={TECH[poc.id]} names />
+                    </span>
+                  )}
+                  <div className="mt-auto">
+                    <LinkRow links={poc.links} lang={lang} />
+                  </div>
                 </div>
-              </div>
-            ))}
+              )}
+            />
           </div>
-
-          <p className="mt-6 text-center text-[11px] text-fg/40 lg:text-left">{t.hint}</p>
-        </DiagramProvider>
+        </div>
     </section>
   )
 }
